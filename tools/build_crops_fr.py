@@ -138,7 +138,8 @@ def main():
         keep.append((k, list(zip(lon.tolist(), lat.tolist())), float(surf or 0)))
     print(f'{len(keep):,} parcelles retenues', flush=True)
     if not keep:
-        raise SystemExit('aucune parcelle de culture pérenne dans cette boîte')
+        # un département sans culture pérenne (Paris) reçoit une couche vide, pas un échec
+        print('aucune parcelle de culture pérenne dans cette boîte — couche vide', flush=True)
 
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
