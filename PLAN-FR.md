@@ -12,9 +12,10 @@ Branche de travail : `relique-fr` (syncable avec `Immortal-Protocols/lastbook`).
 | **J1** Marque + UI | **fait** | RELIQUE (fiche, logo SVG/PNG/favicon), palette par jetons, UI 100 % française, rendu vérifié |
 | **J2a** Identifiants | **fait** | 101 départements + 18 régions ; règle `FR-…` acceptée dans manifest et switch |
 | **J2b** Géographie + couches | **fait** | BAN (rappel **100 %**), OSM, BD ALTI (terrain), BD TOPO (noms, bâtiments, 3D), RPG (cultures), unités métriques ; projections et découpe par emprise BAN |
-| **J2b** Lot packs | **59 / 101** | 5 DROM complets (noms + cultures) + 54 métropolitains, **0 échec** ; relus par `install.check_zip` + `check_map` |
+| **J2b** Lot packs | **101 / 101** | cartes + adresses + cultures + bâti pour tout le territoire ; **0 pack défectueux** (25,2 Go), 101 avec cultures, 101 avec bâti |
+| **J2b** Lot — faults corrigées | — | recherche IGN insensible à la casse (`.PRJ` majuscule sur exFAT), `._` AppleDouble ignorés, bâti BD TOPO 2.2 (`BATI_INDIFFERENCIE`), terrain (en-tête `.asc` tolérant), Paris sans parcelle pérenne |
 | **J3** Contenus | **fait** | **14 besoins** rédigés en français, 41 documents sources, **387 références vérifiées** |
-| **J4** Site + distribution | **en cours** | site vitrine FR (`website-fr/`), manifeste des 59 packs + `SHA256SUMS.txt` validés ; reste packs agrégés, hébergement, builds signés |
+| **J4** Site + distribution | **en cours** | site vitrine FR (`website-fr/`), **manifeste des 101 cartes** (202 archives, `validate` : OK, sommes revérifiées) ; reste hébergement (`downloads.relique.fr`) et builds signés |
 
 - **Tests** : 338, dont 2 échecs PDF préexistants (identiques sur `main` propre).
 - **Branche** : `relique-fr`, poussée sur `20100VanCode/lastbook` ; `main` reste le miroir upstream.
@@ -179,10 +180,12 @@ sous forme de proposition vérifiée (17 nov. 2026). Elle n'attend que des codes
 - [x] **Site vitrine français** — `website-fr/` (landing + crédits), marque RELIQUE,
       chiffres réels, installation en trois étapes, sources et licences
 - [x] **Manifeste des packs** — `packaging/publish_packs_fr.py` écrit
-      `manifest-v1.json` + `SHA256SUMS.txt` (118 archives, `manifest.validate` : OK) ;
+      `manifest-v1.json` + `SHA256SUMS.txt` (**101 cartes, 202 archives**,
+      `manifest.validate` : OK, 8 sommes revérifiées à la main) ;
       hôte de téléchargement configurable (`RELIQUE_DOWNLOAD_HOST`)
 - [ ] Packs Small/Medium/All France + cartes par région
-- [ ] Hébergement des téléchargements (DNS + `_headers`) et manifeste publié
+- [ ] Hébergement des téléchargements (DNS + `_headers`) — le manifeste est prêt,
+      il pointe sur `downloads.relique.fr` à créer
 - [ ] Builds Mac/Win/Linux signés
 
 ---
