@@ -5,19 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RELIQUE — Le savoir qui survit. Bibliothèque hors-ligne, France &amp; DOM-TOM</title>
 <meta name="description" content="RELIQUE est une bibliothèque de survie hors-ligne : cartes des 101 départements, adresses, guides rédigés en français et encyclopédies, sur un seul ordinateur, sans internet.">
+<meta name="theme-color" content="#111111">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="RELIQUE — Le savoir qui survit.">
+<meta property="og:description" content="Bibliothèque hors-ligne : 101 départements, adresses, guides et encyclopédies. Sans internet.">
+<meta property="og:image" content="https://relique.20100vancode.com/icon-512.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/SpaceGrotesk-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="bar">
-  <a class="brand" href="#haut">
-    <img src="icon.svg" alt="" width="28" height="28">
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<header class="bar" id="bar">
+  <a class="brand" href="#haut" aria-label="RELIQUE — accueil">
+    <svg class="yeux" viewBox="0 16 128 54" aria-hidden="true">
+      <defs><mask id="m-bar" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="80">
+        <rect width="128" height="80" fill="#fff"/>
+        <g class="pupille"><path d="M27 30 L50 43.5 L34 46.5 Z"/></g>
+        <g transform="matrix(-1 0 0 1 128 0)"><g class="pupille miroir"><path d="M27 30 L50 43.5 L34 46.5 Z"/></g></g>
+      </mask></defs>
+      <g class="paupieres" mask="url(#m-bar)"><path d="M3 22 C26 21 46 31 63 52 Q36 46 9 49 Q0 38 3 22 Z"/><path d="M3 22 C26 21 46 31 63 52 Q36 46 9 49 Q0 38 3 22 Z" transform="matrix(-1 0 0 1 128 0)"/></g>
+      <path class="couverture" d="M5 56 Q36 51 60 60 L64 64.5 L68 60 Q92 51 123 56"/>
+    </svg>
     <span>RELIQUE</span>
   </a>
-  <nav>
+  <nav aria-label="Sections">
+    <a href="#carte">Carte</a>
     <a href="#contenu">Contenu</a>
     <a href="#installation">Installation</a>
     <a href="#sources">Sources</a>
@@ -26,118 +43,151 @@
 
 <main id="haut">
 
-  <section class="hero">
-    <p class="kicker">Bibliothèque hors-ligne — France &amp; DOM-TOM</p>
-    <h1>Le savoir qui survit.</h1>
-    <p class="lede">
-      RELIQUE réunit sur un seul ordinateur les cartes des 101 départements, les adresses,
-      des guides rédigés en français et des encyclopédies. Elle fonctionne quand l'internet
-      et le téléphone tombent.
-    </p>
-    <p class="cta">
-      <a class="bouton" href="#installation">Installer la bibliothèque</a>
-      <a class="bouton ghost" href="#contenu">Voir le contenu</a>
-    </p>
-    <p class="note">Aucune connexion nécessaire après l'installation. Aucune donnée ne sort de l'ordinateur.</p>
+  <section class="hero" aria-labelledby="titre">
+    <canvas class="trame" id="trame" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <svg class="yeux yeux-hero" viewBox="0 16 128 54" aria-hidden="true">
+        <defs><mask id="m-hero" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="80">
+          <rect width="128" height="80" fill="#fff"/>
+          <g class="pupille"><path d="M27 30 L50 43.5 L34 46.5 Z"/></g>
+          <g transform="matrix(-1 0 0 1 128 0)"><g class="pupille miroir"><path d="M27 30 L50 43.5 L34 46.5 Z"/></g></g>
+        </mask></defs>
+        <g class="paupieres" mask="url(#m-hero)"><path d="M3 22 C26 21 46 31 63 52 Q36 46 9 49 Q0 38 3 22 Z"/><path d="M3 22 C26 21 46 31 63 52 Q36 46 9 49 Q0 38 3 22 Z" transform="matrix(-1 0 0 1 128 0)"/></g>
+        <path class="couverture" pathLength="1" d="M5 56 Q36 51 60 60 L64 64.5 L68 60 Q92 51 123 56"/>
+      </svg>
+      <p class="kicker">Bibliothèque hors-ligne <span>—</span> France &amp; DOM-TOM</p>
+      <h1 id="titre" class="cinetique"><span>Le</span> <span>savoir</span> <span>qui</span> <span class="glitch" data-t="survit.">survit.</span></h1>
+      <p class="lede">
+        Les cartes des 101 départements, les adresses, des guides rédigés en français et des
+        encyclopédies, sur un seul ordinateur. Elle fonctionne quand l'internet et le téléphone tombent.
+      </p>
+      <p class="cta">
+        <a class="bouton" href="#installation">Installer la bibliothèque</a>
+        <a class="bouton ghost" href="#contenu">Voir le contenu</a>
+      </p>
+    </div>
+    <a class="defiler" href="#carte" aria-label="Défiler vers la carte"><span>Défiler</span><i></i></a>
   </section>
 
-  <div class="filet" aria-hidden="true"></div>
+  <div class="ruban" aria-hidden="true">
+    <div class="piste" id="piste-a"></div>
+    <div class="piste inverse" id="piste-b"></div>
+  </div>
 
-  <section class="chiffres">
-    <div><strong>101</strong><span>départements</span></div>
-    <div><strong>14</strong><span>guides pratiques</span></div>
-    <div><strong>41</strong><span>documents sources</span></div>
-    <div><strong>5</strong><span>régions d'outre-mer</span></div>
+  <section id="carte" class="carte bloc">
+    <div class="carte-texte reveler">
+      <p class="index">01 — Territoire</p>
+      <h2>Tout le territoire, point par point.</h2>
+      <p class="sous">Chaque département est un paquet autonome&nbsp;: rues, bâtiments, eau, relief, cultures et adresses. On installe ceux dont on a besoin.</p>
+      <dl class="chiffres">
+        <div><dt><span class="compteur" data-n="101">101</span></dt><dd>départements</dd></div>
+        <div><dt><span class="compteur" data-n="14">14</span></dt><dd>guides pratiques</dd></div>
+        <div><dt><span class="compteur" data-n="41">41</span></dt><dd>documents sources</dd></div>
+        <div><dt><span class="compteur" data-n="5">5</span></dt><dd>régions d'outre-mer</dd></div>
+      </dl>
+    </div>
+    <figure class="carte-vue">
+      <canvas id="hexagone" role="img" aria-label="Carte de France tramée"></canvas>
+      <ul class="drom" aria-label="Outre-mer">
+        <li><i></i>971 Guadeloupe</li><li><i></i>972 Martinique</li><li><i></i>973 Guyane</li><li><i></i>974 La Réunion</li><li><i></i>976 Mayotte</li>
+      </ul>
+    </figure>
   </section>
 
   <section id="contenu" class="bloc">
-    <h2>Ce que contient la bibliothèque</h2>
+    <div class="reveler">
+      <p class="index">02 — Contenu</p>
+      <h2>Ce que contient la bibliothèque</h2>
+    </div>
     <div class="grille">
-      <article>
+      <article class="lueur reveler">
+        <div class="tete"><span class="no">01</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30c6-10 14-14 22-12s12-2 14-8"/><path d="M6 38c7-8 15-11 23-9s12-1 13-7"/><path d="M10 20c4-6 9-8 15-7s9-1 11-5"/><circle cx="30" cy="27" r="2.2"/></svg></div>
         <h3>Carte</h3>
-        <p>
-          routes, cours d'eau, terres, bâtiments et lieux, dessinés à partir d'OpenStreetMap
-          et des bases de l'IGN. Un relief en courbes de niveau, une vue en trois dimensions
-          et un fond de parcelles culturales.
-        </p>
+        <p>Routes, cours d'eau, terres, bâtiments et lieux, dessinés à partir d'OpenStreetMap et des bases de l'IGN. Relief en courbes de niveau, vue en trois dimensions, parcelles culturales.</p>
       </article>
-      <article>
+      <article class="lueur reveler">
+        <div class="tete"><span class="no">02</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="22" r="11"/><circle cx="24" cy="22" r="3"/><path d="M24 4v8M24 32v12M6 22h8M34 22h8"/></svg></div>
         <h3>Adresses</h3>
-        <p>
-          la Base Adresse Nationale, normalisée et interrogeable à la française — accents,
-          <em>bis</em> et <em>ter</em>, communes nouvelles — avec un rappel mesuré de 100 %.
-        </p>
+        <p>La Base Adresse Nationale, normalisée et interrogeable à la française — accents, <em>bis</em> et <em>ter</em>, communes nouvelles.</p>
       </article>
-      <article>
+      <article class="lueur reveler">
+        <div class="tete"><span class="no">03</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 14c-5-4-11-5-18-4v26c7-1 13 0 18 4 5-4 11-5 18-4V10c-7-1-13 0-18 4z"/><path class="page" d="M24 14v26"/></svg></div>
         <h3>Guides</h3>
-        <p>
-          quatorze besoins traités en français : eau, assainissement, alimentation, cyclone,
-          abri, énergie, premiers secours, communications, santé, réparation, terrain,
-          conservation, culture. Chaque fiche décrit ce que dit la source, et dit quand appeler.
-        </p>
+        <p>Quatorze besoins traités en français&nbsp;: eau, alimentation, cyclone, abri, énergie, premiers secours, santé, réparation… Chaque fiche dit ce que dit la source, et quand appeler.</p>
       </article>
-      <article>
+      <article class="lueur reveler">
+        <div class="tete"><span class="no">04</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="8" width="7" height="32" rx="1"/><rect x="16" y="12" width="7" height="28" rx="1"/><path d="M27 13l6-2 8 28-6 2z"/><path d="M4 42h40"/></svg></div>
         <h3>Encyclopédies</h3>
-        <p>
-          des ouvrages de référence consultables sans réseau, indexés pour la recherche
-          plein texte, en français.
-        </p>
+        <p>Des ouvrages de référence consultables sans réseau, indexés pour la recherche plein texte, en français.</p>
       </article>
     </div>
   </section>
 
-  <section id="installation" class="bloc fond">
-    <h2>Installer la bibliothèque</h2>
-    <ol class="etapes">
-      <li>
+  <section id="installation" class="bloc fond deux">
+    <div class="reveler collant">
+      <p class="index">03 — Installation</p>
+      <h2>Installer, vérifier, débrancher.</h2>
+    </div>
+    <ol class="etapes" id="etapes">
+      <li class="reveler">
         <span class="num">1</span>
         <div>
           <h3>Choisir la bibliothèque</h3>
-          <p>L'application propose les régions françaises, puis les départements. Le lot s'installe depuis ce site.</p>
+          <p>L'application propose les régions françaises, puis les départements. Les paquets s'installent depuis ce site.</p>
         </div>
       </li>
-      <li>
+      <li class="reveler">
         <span class="num">2</span>
         <div>
           <h3>Vérifier l'empreinte</h3>
-          <p>Chaque lot est relu par les mêmes contrôles que l'installateur&nbsp;: structure, index, integrity des fichiers.</p>
+          <p>Chaque paquet est relu par les mêmes contrôles que l'installateur&nbsp;: structure, index, empreinte SHA-256 de chaque fichier.</p>
         </div>
       </li>
-      <li>
+      <li class="reveler">
         <span class="num">3</span>
         <div>
           <h3>Couper le réseau</h3>
-          <p>Une fois installée, la bibliothèque ne demande plus rien. Aucun port réseau n'est ouvert.</p>
+          <p>Une fois installée, la bibliothèque ne demande plus rien. Aucun port réseau n'est ouvert, aucune donnée ne sort de l'ordinateur.</p>
         </div>
       </li>
     </ol>
-    <p class="note">Packs départementaux de 25 à 180&nbsp;Mo. L'espace total dépend des départements choisis.</p>
+    <p class="note reveler">Paquets départementaux de 25 à 180&nbsp;Mo. L'espace total dépend des départements choisis.</p>
   </section>
 
   <section id="sources" class="bloc">
-    <h2>Sources et licences</h2>
-    <p>
-      Les cartes et les données proviennent de sources sous licence ouverte — OpenStreetMap
-      (ODbL), IGN, Base Adresse Nationale, RPG, Sandre — et les guides citent des documents
-      publics français&nbsp;: préfectures, ORSEC, Agence nationale de sécurité sanitaire,
-      Santé publique France, Enedis, RTE, Croix-Rouge, Service-Public.
-    </p>
-    <p>
-      Chaque fond de carte porte sa mention&nbsp;: «&nbsp;Source&nbsp;: …, date de dernière
-      mise à jour&nbsp;». Le détail figure dans la page <a href="credits.html">crédits</a>.
-    </p>
+    <div class="reveler">
+      <p class="index">04 — Sources</p>
+      <h2>Sources et licences</h2>
+      <p class="sous">
+        Les cartes et les données proviennent de sources sous licence ouverte — OpenStreetMap
+        (ODbL), IGN, Base Adresse Nationale, RPG, Sandre — et les guides citent des documents
+        publics français&nbsp;: préfectures, ORSEC, Anses, Santé publique France, Enedis, RTE,
+        Croix-Rouge, Service-Public.
+      </p>
+      <p class="sous">Chaque fond de carte porte sa mention de source et de date. Le détail figure dans la page <a href="credits.html">crédits</a>.</p>
+    </div>
   </section>
 
 </main>
 
-<footer>
-  <div class="marque">
-    <img src="icon.svg" alt="" width="20" height="20">
-    <span>RELIQUE</span>
+<footer class="pied" id="pied">
+  <svg class="yeux yeux-pied" viewBox="0 16 128 54" aria-hidden="true">
+    <defs><mask id="m-pied" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="80">
+      <rect width="128" height="80" fill="#fff"/>
+      <g class="pupille"><path d="M27 30 L50 43.5 L34 46.5 Z"/></g>
+      <g transform="matrix(-1 0 0 1 128 0)"><g class="pupille miroir"><path d="M27 30 L50 43.5 L34 46.5 Z"/></g></g>
+    </mask></defs>
+    <g class="paupieres" mask="url(#m-pied)"><path d="M3 22 C26 21 46 31 63 52 Q36 46 9 49 Q0 38 3 22 Z"/><path d="M3 22 C26 21 46 31 63 52 Q36 46 9 49 Q0 38 3 22 Z" transform="matrix(-1 0 0 1 128 0)"/></g>
+    <path class="couverture" d="M5 56 Q36 51 60 60 L64 64.5 L68 60 Q92 51 123 56"/>
+  </svg>
+  <p class="mot" aria-label="RELIQUE"><span>R</span><span>E</span><span>L</span><span>I</span><span>Q</span><span>U</span><span>E</span></p>
+  <div class="pied-bas">
+    <p>Le savoir qui survit.</p>
+    <p>Bibliothèque hors-ligne — France &amp; DOM-TOM. Données sous licence ouverte. <a href="credits.html">Crédits</a></p>
   </div>
-  <p class="base">Le savoir qui survit.</p>
-  <p class="leg">Bibliothèque hors-ligne — France &amp; DOM-TOM. Données sous licence ouverte.</p>
 </footer>
 
+<script src="data.js"></script>
+<script src="site.js"></script>
 </body>
 </html>

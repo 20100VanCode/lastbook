@@ -53,9 +53,14 @@ L'appli est hors-ligne et **ne charge aucune police web** (contrainte du projet)
 
 ## Logo
 
-- **Marque** : un carré encre, un cercle tramé (halftone) et, au centre, un livre ouvert
-  blanc surmonté d'un point — la carte, l'archive et le nœud hors-ligne.
-- **Variantes** : `icon.svg` (couleur), `icon-192.png`, `icon-512.png`, `favicon.svg`.
+- **Marque — les yeux-livre** : deux pages d'un livre ouvert, dessinées comme deux yeux
+  plissés (pupille triangulaire, inspiration « bugs » Fendi), posées sur une couverture en
+  V. Blanc papier `#f2efe7` sur encre. Le livre qui veille.
+- **Site** : `website-fr/logo.svg` (marque seule), `favicon.svg` (sur carré encre, trait
+  épaissi pour 16 px), `icon.svg` / `icon-192.png` / `icon-512.png` (sur cercle tramé).
+  Sur le site, les pupilles suivent le curseur et les paupières clignent (`site.js`).
+- **Appli** : `web/icon.svg`, `web/favicon.svg` portent encore l'ancienne marque (livre
+  + point brique) — à aligner.
 - **Zone de protection** : 1/4 de la largeur du cercle, tout autour.
 - **Interdits** : dégradé lisse, ombre portée, contour extérieur, inversion sur fond tramé.
 
