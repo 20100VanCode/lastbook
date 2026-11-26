@@ -7,6 +7,7 @@
 <meta name="description" content="RELIQUE est une bibliothèque de survie hors-ligne : cartes des 101 départements, adresses, guides rédigés en français et encyclopédies, sur un seul ordinateur, sans internet.">
 <meta name="theme-color" content="#111111">
 <meta name="color-scheme" content="dark">
+<meta name="author" content="20100 VAN CODE">
 <meta property="og:title" content="RELIQUE — Le savoir qui survit.">
 <meta property="og:description" content="Bibliothèque hors-ligne : 101 départements, adresses, guides et encyclopédies. Sans internet.">
 <meta property="og:image" content="https://relique.20100vancode.com/icon-512.png">
@@ -28,7 +29,7 @@
         <g class="pupille"><path d="M27 30 L50 43.5 L34 46.5 Z"/></g>
         <g transform="matrix(-1 0 0 1 128 0)"><g class="pupille miroir"><path d="M27 30 L50 43.5 L34 46.5 Z"/></g></g>
       </mask></defs>
-      <g class="paupieres" mask="url(#m-bar)"><path d="M3 22 C26 21 46 31 63 52 Q36 46 9 49 Q0 38 3 22 Z"/><path d="M3 22 C26 21 46 31 63 52 Q36 46 9 49 Q0 38 3 22 Z" transform="matrix(-1 0 0 1 128 0)"/></g>
+      <g class="paupieres" mask="url(#m-bar)"><g class="page-g"><path d="M3 22 C26 21 46 31 63 52 Q36 46 9 49 Q0 38 3 22 Z"/></g><g class="page-d"><path d="M3 22 C26 21 46 31 63 52 Q36 46 9 49 Q0 38 3 22 Z" transform="matrix(-1 0 0 1 128 0)"/></g></g>
       <path class="couverture" d="M5 56 Q36 51 60 60 L64 64.5 L68 60 Q92 51 123 56"/>
     </svg>
     <span>RELIQUE</span>
@@ -52,7 +53,7 @@
           <g class="pupille"><path d="M27 30 L50 43.5 L34 46.5 Z"/></g>
           <g transform="matrix(-1 0 0 1 128 0)"><g class="pupille miroir"><path d="M27 30 L50 43.5 L34 46.5 Z"/></g></g>
         </mask></defs>
-        <g class="paupieres" mask="url(#m-hero)"><path d="M3 22 C26 21 46 31 63 52 Q36 46 9 49 Q0 38 3 22 Z"/><path d="M3 22 C26 21 46 31 63 52 Q36 46 9 49 Q0 38 3 22 Z" transform="matrix(-1 0 0 1 128 0)"/></g>
+        <g class="paupieres" mask="url(#m-hero)"><g class="page-g"><path d="M3 22 C26 21 46 31 63 52 Q36 46 9 49 Q0 38 3 22 Z"/></g><g class="page-d"><path d="M3 22 C26 21 46 31 63 52 Q36 46 9 49 Q0 38 3 22 Z" transform="matrix(-1 0 0 1 128 0)"/></g></g>
         <path class="couverture" pathLength="1" d="M5 56 Q36 51 60 60 L64 64.5 L68 60 Q92 51 123 56"/>
       </svg>
       <p class="kicker">Bibliothèque hors-ligne <span>—</span> France &amp; DOM-TOM</p>
@@ -87,10 +88,9 @@
       </dl>
     </div>
     <figure class="carte-vue">
-      <canvas id="hexagone" role="img" aria-label="Carte de France tramée"></canvas>
-      <ul class="drom" aria-label="Outre-mer">
-        <li><i></i>971 Guadeloupe</li><li><i></i>972 Martinique</li><li><i></i>973 Guyane</li><li><i></i>974 La Réunion</li><li><i></i>976 Mayotte</li>
-      </ul>
+      <canvas id="hexagone" role="img" aria-label="Carte de France tramée : métropole, Corse et les cinq départements d'outre-mer en cartouches"></canvas>
+      <div class="bulle" id="bulle" role="status" aria-live="polite" hidden><b></b><span></span></div>
+      <figcaption class="legende">Survoler un département</figcaption>
     </figure>
   </section>
 
@@ -177,17 +177,18 @@
       <g class="pupille"><path d="M27 30 L50 43.5 L34 46.5 Z"/></g>
       <g transform="matrix(-1 0 0 1 128 0)"><g class="pupille miroir"><path d="M27 30 L50 43.5 L34 46.5 Z"/></g></g>
     </mask></defs>
-    <g class="paupieres" mask="url(#m-pied)"><path d="M3 22 C26 21 46 31 63 52 Q36 46 9 49 Q0 38 3 22 Z"/><path d="M3 22 C26 21 46 31 63 52 Q36 46 9 49 Q0 38 3 22 Z" transform="matrix(-1 0 0 1 128 0)"/></g>
+    <g class="paupieres" mask="url(#m-pied)"><g class="page-g"><path d="M3 22 C26 21 46 31 63 52 Q36 46 9 49 Q0 38 3 22 Z"/></g><g class="page-d"><path d="M3 22 C26 21 46 31 63 52 Q36 46 9 49 Q0 38 3 22 Z" transform="matrix(-1 0 0 1 128 0)"/></g></g>
     <path class="couverture" d="M5 56 Q36 51 60 60 L64 64.5 L68 60 Q92 51 123 56"/>
   </svg>
   <p class="mot" aria-label="RELIQUE"><span>R</span><span>E</span><span>L</span><span>I</span><span>Q</span><span>U</span><span>E</span></p>
   <div class="pied-bas">
     <p>Le savoir qui survit.</p>
     <p>Bibliothèque hors-ligne — France &amp; DOM-TOM. Données sous licence ouverte. <a href="credits.html">Crédits</a></p>
+    <a class="vancode" href="https://20100vancode.com" rel="noopener"><img src="img/vancode.png" alt="" width="36" height="34"><span>Un sidequest <b>20100 VAN CODE</b></span></a>
   </div>
 </footer>
 
-<script src="data.js"></script>
+<script src="carte.js"></script>
 <script src="site.js"></script>
 </body>
 </html>

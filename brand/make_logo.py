@@ -1,98 +1,154 @@
 #!/usr/bin/env python3
-"""Generate the RELIQUE mark: a halftone disc, a crosshair, an open book and a node dot.
-Vector (SVG) and raster (PNG, via Pillow) from the same geometry, so they always agree.
-VAN CODE-derived: monochrome, dithered, no smooth gradient, no drop shadow."""
+"""La marque RELIQUE — les yeux-livre — en une seule géométrie.
+
+Deux pages d'un livre ouvert dessinées comme deux yeux plissés (pupille triangulaire),
+posées sur une couverture en V. Vecteur (SVG, courbes exactes) et raster (PNG via Pillow,
+courbes aplaties, suréchantillonnage x4) sortent de la même géométrie : ils concordent.
+
+    python3 brand/make_logo.py
+
+Écrit :
+  brand/relique-mark.svg, website-fr/logo.svg    la marque seule (papier sur transparent)
+  website-fr/favicon.svg, web/favicon.svg        carré encre, trait épaissi pour 16 px
+  website-fr/icon.svg, web/icon.svg              512 px : carré encre, disque tramé, marque
+  website-fr/icon-{192,512}.png, web/icon-{192,512}.png
+  packaging/icon/relique-1024.png                maître de l'icône d'application (grille macOS)
+  packaging/Lastbook.icns, packaging/icon/Lastbook.ico   icônes natives (iconutil sur Mac)
+
+Remplace, pour RELIQUE, l'icône Lastbook de packaging/icon/make_icons.py : ne pas relancer
+ce dernier, il réécrirait web/icon.svg avec l'ancienne image.
+"""
 from pathlib import Path
-import math
+import math, shutil, subprocess, tempfile
 
-INK = (17, 17, 17)
-PAPER = (242, 239, 231)
-ACCENT = (138, 43, 31)
-SIZE = 512
-CX, CY = 256.0, 246.0
-R = 208.0
-CELL = 17.0
-N = 28
+INK, PAPER, DOT = '#111111', '#f2efe7', '#33322e'
 
-
-def cells():
-    """Yield (x, y, t) for each grid cell whose centre is inside the disc.
-    t is 0 at the rim, 1 at the centre: the halftone tone."""
-    half = N * CELL / 2
-    for j in range(N):
-        for i in range(N):
-            x = CX - half + (i + 0.5) * CELL
-            y = CY - half + (j + 0.5) * CELL
-            d = math.hypot(x - CX, y - CY)
-            if d > R:
-                continue
-            yield x, y, max(0.0, 1.0 - (d / R) ** 2)
+# géométrie, repère 128 × 80 ; l'œil droit est le miroir x → 128 - x
+EYE = [('M', (3, 22)), ('C', (26, 21), (46, 31), (63, 52)), ('Q', (36, 46), (9, 49)), ('Q', (0, 38), (3, 22))]
+PUPIL = [(27, 30), (50, 43.5), (34, 46.5)]          # site et grandes tailles
+PUPIL_SMALL = [(26, 29), (50, 43.5), (33, 47)]      # favicon : pupille un peu plus ouverte
+COVER = [('M', (5, 56)), ('Q', (36, 51), (60, 60)), ('L', (64, 64.5)), ('L', (68, 60)), ('Q', (92, 51), (123, 56))]
+COVER_SMALL = [('M', (5, 57)), ('Q', (36, 52), (60, 61)), ('L', (64, 65.5)), ('L', (68, 61)), ('Q', (92, 52), (123, 57))]
 
 
-def book_path():
-    """Open book: two paper quadrilaterals meeting at the fold."""
-    top, bot, mid = CY - 22, CY + 58, CY + 18
-    left, right, fold = CX - 96, CX + 96, CX
-    return (f"M {left} {top} L {fold} {mid} L {fold} {bot - 14} L {left} {bot} Z "
-            f"M {right} {top} L {fold} {mid} L {fold} {bot - 14} L {right} {bot} Z")
+def d_of(segs, close=False):
+    d = ' '.join(s[0] + ' '.join(f'{x:g} {y:g}' for x, y in s[1:]) for s in segs)
+    return d + (' Z' if close else '')
 
 
-def svg():
-    p = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SIZE} {SIZE}" role="img" aria-label="RELIQUE">',
-         f'<rect width="{SIZE}" height="{SIZE}" rx="26" fill="#{INK[0]:02x}{INK[1]:02x}{INK[2]:02x}"/>']
-    # crosshair (cartography) in accent, behind the halftone
-    p.append(f'<g stroke="#{ACCENT[0]:02x}{ACCENT[1]:02x}{ACCENT[2]:02x}" stroke-width="2" opacity="0.85">'
-             f'<path d="M {CX} {CY - R - 18} V {CY + R + 18}"/>'
-             f'<path d="M {CX - R - 18} {CY} H {CX + R + 18}"/></g>')
-    # halftone disc: dot radius grows towards the centre
-    for x, y, t in cells():
-        r = CELL * 0.46 * (0.10 + 0.90 * t)
-        p.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="#{PAPER[0]:02x}{PAPER[1]:02x}{PAPER[2]:02x}" opacity="0.92"/>')
-    # open book
-    p.append(f'<path d="{book_path()}" fill="#{PAPER[0]:02x}{PAPER[1]:02x}{PAPER[2]:02x}"/>')
-    p.append(f'<path d="M {CX} {CY + 4} V {CY + 44}" stroke="#{INK[0]:02x}{INK[1]:02x}{INK[2]:02x}" stroke-width="4"/>')
-    # node dot
-    p.append(f'<circle cx="{CX}" cy="{CY - R - 34}" r="11" fill="#{ACCENT[0]:02x}{ACCENT[1]:02x}{ACCENT[2]:02x}"/>')
-    p.append('</svg>')
-    return '\n'.join(p)
+def flatten(segs, n=24):
+    pts, cur = [], None
+    for s in segs:
+        k = s[0]
+        if k in 'ML':
+            cur = s[1]; pts.append(cur)
+        elif k == 'Q':
+            (cx, cy), (x, y) = s[1], s[2]; x0, y0 = cur
+            for i in range(1, n + 1):
+                t = i / n; u = 1 - t
+                pts.append((u * u * x0 + 2 * u * t * cx + t * t * x, u * u * y0 + 2 * u * t * cy + t * t * y))
+            cur = (x, y)
+        elif k == 'C':
+            (ax, ay), (bx, by), (x, y) = s[1], s[2], s[3]; x0, y0 = cur
+            for i in range(1, n + 1):
+                t = i / n; u = 1 - t
+                pts.append((u**3 * x0 + 3 * u * u * t * ax + 3 * u * t * t * bx + t**3 * x,
+                            u**3 * y0 + 3 * u * u * t * ay + 3 * u * t * t * by + t**3 * y))
+            cur = (x, y)
+    return pts
 
 
-def png(size, out):
-    from PIL import Image, ImageDraw
-    s = size / SIZE
-    im = Image.new('RGBA', (size, size), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    d.rounded_rectangle([0, 0, size - 1, size - 1], radius=int(26 * s), fill=INK + (255,))
-    def hx(c): return f'#{c[0]:02x}{c[1]:02x}{c[2]:02x}'
-    d.line([(CX * s, (CY - R - 18) * s), (CX * s, (CY + R + 18) * s)], fill=ACCENT, width=max(1, int(2 * s)))
-    d.line([((CX - R - 18) * s, CY * s), ((CX + R + 18) * s, CY * s)], fill=ACCENT, width=max(1, int(2 * s)))
-    for x, y, t in cells():
-        r = CELL * 0.46 * (0.10 + 0.90 * t) * s
-        d.ellipse([x * s - r, y * s - r, x * s + r, y * s + r], fill=PAPER + (235,))
-    top, bot, mid = CY - 22, CY + 58, CY + 18
-    left, right, fold = CX - 96, CX + 96, CX
-    d.polygon([(left * s, top * s), (fold * s, mid * s), (fold * s, (bot - 14) * s), (left * s, bot * s)], fill=PAPER + (255,))
-    d.polygon([(right * s, top * s), (fold * s, mid * s), (fold * s, (bot - 14) * s), (right * s, bot * s)], fill=PAPER + (255,))
-    d.line([(fold * s, (CY + 4) * s), (fold * s, (CY + 44) * s)], fill=INK, width=max(1, int(4 * s)))
-    r = 11 * s
-    d.ellipse([(CX * s - r), (CY - R - 34) * s - r, (CX * s + r), (CY - R - 34) * s + r], fill=ACCENT + (255,))
-    im.save(out)
+def mirror(pts):
+    return [(128 - x, y) for x, y in pts]
 
 
-def favicon():
-    """Simplified mark for the browser tab: ink square, paper book, accent dot."""
+def mark_svg(mid, pupil, cover, stroke, fill=PAPER):
+    eye = d_of(EYE, close=True)
+    pd = 'M' + ' L'.join(f'{x:g} {y:g}' for x, y in pupil) + ' Z'
+    return (f'<mask id="{mid}" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="80">'
+            f'<rect width="128" height="80" fill="#fff"/><path d="{pd}"/><path d="{pd}" transform="matrix(-1 0 0 1 128 0)"/></mask>'
+            f'<g fill="{fill}" mask="url(#{mid})"><path d="{eye}"/><path d="{eye}" transform="matrix(-1 0 0 1 128 0)"/></g>'
+            f'<path d="{d_of(cover)}" fill="none" stroke="{fill}" stroke-width="{stroke:g}" stroke-linecap="round" stroke-linejoin="round"/>')
+
+
+def halftone(size=512, r_disc=200, step=17):
+    c = size / 2
+    for j in range(-12, 13):
+        for i in range(-12, 13):
+            x = c + i * step + (step / 2 if j % 2 else 0); y = c + j * step * 0.866
+            d = math.hypot(x - c, y - c)
+            if d < r_disc:
+                yield x, y, 2.6 * (1 - d / r_disc) ** .6 + .4
+
+
+def svg_logo():
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 16 128 54" role="img" aria-label="RELIQUE">'
+            + mark_svg('p', PUPIL, COVER, 3.4) + '</svg>\n')
+
+
+def svg_favicon():
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="RELIQUE">'
-            '<rect width="64" height="64" rx="10" fill="#111111"/>'
-            '<path d="M10 22 L26 30 L26 48 L10 42 Z M54 22 L38 30 L38 48 L54 42 Z" fill="#f2efe7"/>'
-            '<circle cx="32" cy="12" r="4" fill="#8a2b1f"/></svg>')
+            f'<rect width="64" height="64" rx="12" fill="{INK}"/><g transform="translate(5 13) scale(.4219)">'
+            + mark_svg('p', PUPIL_SMALL, COVER_SMALL, 5.5) + '</g></svg>\n')
+
+
+def svg_icon():
+    dots = ''.join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.2f}"/>' for x, y, r in halftone())
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="RELIQUE">'
+            f'<rect width="512" height="512" rx="26" fill="{INK}"/><g fill="{DOT}">{dots}</g>'
+            '<g transform="translate(76 135) scale(2.8125)">' + mark_svg('p', PUPIL, COVER, 3.4) + '</g></svg>\n')
+
+
+def png_icon(px, out, tile_box=None, radius=26 / 512):
+    """Icône raster. tile_box = (x, y, côté) en fraction de px : grille macOS (tuile 824/1024)."""
+    from PIL import Image, ImageDraw
+    ss = 4; S = px * ss
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    bx, by, bs = tile_box or (0, 0, 1)
+    ox, oy, side = bx * S, by * S, bs * S
+    d.rounded_rectangle([ox, oy, ox + side - 1, oy + side - 1], radius=int(radius * side), fill=INK)
+    k = side / 512
+    for x, y, r in halftone():
+        d.ellipse([ox + (x - r) * k, oy + (y - r) * k, ox + (x + r) * k, oy + (y + r) * k], fill=DOT)
+    m = 2.8125 * k; mx, my = ox + 76 * k, oy + 135 * k
+    T = lambda pts: [(mx + x * m, my + y * m) for x, y in pts]
+    eye = flatten(EYE)
+    for e, pu in ((eye, PUPIL), (mirror(eye), mirror(PUPIL))):
+        d.polygon(T(e), fill=PAPER); d.polygon(T(pu), fill=INK)
+    line = T(flatten(COVER)); w = 3.4 * m
+    d.line(line, fill=PAPER, width=int(round(w)), joint='curve')
+    for x, y in (line[0], line[-1]):
+        d.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill=PAPER)
+    im.resize((px, px), Image.LANCZOS).save(out, optimize=True)
+
+
+def native(root):
+    from PIL import Image
+    master = root / 'packaging' / 'icon' / 'relique-1024.png'
+    png_icon(1024, master, tile_box=(100 / 1024, 100 / 1024, 824 / 1024), radius=185 / 824)
+    flat = Path(tempfile.mkdtemp()) / 'flat.png'
+    png_icon(1024, flat, tile_box=(20 / 1024, 20 / 1024, 984 / 1024), radius=0.2)
+    Image.open(flat).save(root / 'packaging' / 'icon' / 'Lastbook.ico',
+                          sizes=[(s, s) for s in (16, 20, 24, 32, 40, 48, 64, 128, 256)])
+    if shutil.which('iconutil'):
+        img = Image.open(master)
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t) / 'relique.iconset'; d.mkdir()
+            for s in (16, 32, 128, 256, 512):
+                img.resize((s, s), Image.LANCZOS).save(d / f'icon_{s}x{s}.png')
+                img.resize((s * 2, s * 2), Image.LANCZOS).save(d / f'icon_{s}x{s}@2x.png')
+            subprocess.run(['iconutil', '-c', 'icns', str(d), '-o', str(root / 'packaging' / 'Lastbook.icns')], check=True)
 
 
 if __name__ == '__main__':
     here = Path(__file__).resolve().parent
     root = here.parent
-    (root / 'web' / 'icon.svg').write_text(svg(), encoding='utf-8')
-    (root / 'web' / 'favicon.svg').write_text(favicon(), encoding='utf-8')
-    png(192, root / 'web' / 'icon-192.png')
-    png(512, root / 'web' / 'icon-512.png')
-    (here / 'relique-mark.svg').write_text(svg(), encoding='utf-8')
-    print('icon.svg, favicon.svg, icon-192.png, icon-512.png, brand/relique-mark.svg')
+    (here / 'relique-mark.svg').write_text(svg_logo(), encoding='utf-8')
+    (root / 'website-fr' / 'logo.svg').write_text(svg_logo(), encoding='utf-8')
+    for base in (root / 'web', root / 'website-fr'):
+        (base / 'favicon.svg').write_text(svg_favicon(), encoding='utf-8')
+        (base / 'icon.svg').write_text(svg_icon(), encoding='utf-8')
+        for s in (192, 512):
+            png_icon(s, base / f'icon-{s}.png')
+    native(root)
+    print('marque, favicons, icônes 192/512, maître 1024, Lastbook.icns, Lastbook.ico')

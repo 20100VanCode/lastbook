@@ -43,7 +43,8 @@
   }
   if (!calme) yeux.forEach((o, i) => {
     const boucle = () => { cligner(o); setTimeout(boucle, 2600 + Math.random() * 4200); };
-    setTimeout(boucle, 2600 + i * 900 + Math.random() * 2000);
+    const hero = o.svg.classList.contains('yeux-hero');
+    setTimeout(boucle, hero ? 2150 : 2600 + i * 900 + Math.random() * 2000);
   });
 
   /* --- trame du hero : champ de points qui ondule, se gonfle sous le curseur --- */
@@ -78,46 +79,94 @@
     tc.globalAlpha = 1;
   }
 
-  /* --- carte tramée de l'Hexagone --- */
+  /* --- carte tramée : métropole, Corse et cartouches d'outre-mer, un point rattaché à son département --- */
   const hex = document.getElementById('hexagone');
   const hc = hex.getContext('2d');
-  const FR = window.RELIQUE_FR || { ratio: 1, pts: [] };
+  const bulle = document.getElementById('bulle');
+  const CARTE = window.RELIQUE_CARTE || { h: 1, deps: [], groupes: [], cartouches: [] };
   const pts = [];
-  for (let i = 0; i < FR.pts.length; i += 2) pts.push({ x: FR.pts[i], y: FR.pts[i + 1], d: 0, p: 0 });
-  pts.forEach(p => { p.d = p.y * 1.3 + Math.random() * 0.35; });
-  let hw = 0, hh = 0, hexDebut = 0, hexVisible = false;
+  const pasM = CARTE.groupes.length ? CARTE.groupes[0].pas : 1; // cartouches : points grossis pour peser autant que la métropole
+  CARTE.groupes.forEach(g => g.pts.forEach(([x, y, i]) => pts.push({ x, y, i, pas: g.pas, k: g.pas < pasM ? 1.45 : 1, d: y * 1.1 + Math.random() * 0.3 })));
+  const parDep = CARTE.deps.map(() => []);
+  pts.forEach(p => parDep[p.i].push(p));
+  let hw = 0, hh = 0, S = 1, M = 0, hexDebut = 0, hexVisible = false, survol = -1, epingle = -1;
   const pings = [];
+  const mo = n => n >= 1e9 ? (n / 1e9).toFixed(1).replace('.', ',') + ' Go' : Math.round(n / 1e6) + ' Mo';
   function tailleHex() {
-    const r = hex.getBoundingClientRect(); hw = r.width; hh = r.height;
+    hw = hex.getBoundingClientRect().width; M = hw * 0.015; S = hw - 2 * M; hh = S * CARTE.h + 2 * M;
+    hex.style.height = hh + 'px';
     hex.width = hw * DPR; hex.height = hh * DPR; hc.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
+  const X = v => M + v * S;
+  function trouver(px, py) {
+    let best = -1, bd = Infinity;
+    for (const p of pts) {
+      const d = (X(p.x) - px) ** 2 + (X(p.y) - py) ** 2, lim = (p.pas * S * 1.3) ** 2;
+      if (d < lim && d < bd) { bd = d; best = p.i; }
+    }
+    if (best < 0) for (const c of CARTE.cartouches) {
+      const [x, y, w, h] = c.b;
+      if (px > X(x) && px < X(x + w) && py > X(y) && py < X(y + h)) return c.i;
+    }
+    return best;
+  }
+  function montrer(i, px, py) {
+    if (i < 0) { bulle.hidden = true; return; }
+    const d = CARTE.deps[i];
+    bulle.querySelector('b').innerHTML = `<i>${d.c}</i>${d.n}`;
+    bulle.querySelector('span').textContent = d.z ? `Paquet ${mo(d.z)} · ${mo(d.i)} installés` : 'Paquet en préparation';
+    bulle.style.left = Math.max(90, Math.min(hw - 90, px)) + 'px';
+    bulle.style.top = Math.max(70, py) + 'px';
+    bulle.hidden = false;
+  }
+  hex.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = hex.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+    survol = trouver(px, py); montrer(survol, px, py);
+    hex.style.cursor = survol >= 0 ? 'pointer' : 'crosshair';
+  });
+  hex.addEventListener('pointerleave', () => { survol = -1; if (epingle < 0) bulle.hidden = true; });
+  hex.addEventListener('click', e => { // tactile : un appui épingle le département
+    const r = hex.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+    const i = trouver(px, py); epingle = i === epingle ? -1 : i; montrer(epingle, px, py);
+    if (calme) dessinerHex(0);
+  });
   function dessinerHex(t) {
     hc.clearRect(0, 0, hw, hh);
-    const marge = hw * 0.04, w = hw - marge * 2;
-    const pas = w / 46;
     const r = hex.getBoundingClientRect();
     const mx = souris.x - r.left, my = souris.y - r.top;
-    const ecoule = hexDebut ? (t - hexDebut) / 1600 : 0;
-    if (!calme && Math.random() < 0.035 && ecoule > 1) pings.push({ p: pts[(Math.random() * pts.length) | 0], t });
+    const ecoule = hexDebut ? (t - hexDebut) / 1500 : 0;
+    const actif = survol >= 0 ? survol : epingle;
+    // cartouches : cadre fin et code, comme une carte de France imprimée
+    hc.font = `${Math.max(9, S * 0.012)}px ui-monospace, Menlo, monospace`;
+    hc.textBaseline = 'alphabetic';
+    for (const c of CARTE.cartouches) {
+      const [x, y, w, h] = c.b, on = c.i === actif;
+      hc.globalAlpha = calme ? 1 : Math.min(1, Math.max(0, ecoule - 0.9));
+      hc.strokeStyle = on ? '#c24a3a' : '#3a3935'; hc.lineWidth = 1;
+      hc.strokeRect(X(x) + .5, X(y) + .5, w * S - 1, h * S - 1);
+      hc.fillStyle = on ? '#f2efe7' : '#a9a79e';
+      hc.fillText(CARTE.deps[c.i].c, X(x) + S * 0.012, X(y + h) - S * 0.012);
+    }
+    if (!calme && Math.random() < 0.03 && ecoule > 1) pings.push({ p: pts[(Math.random() * pts.length) | 0], t });
     for (const p of pts) {
-      const x = marge + p.x * w, y = marge + p.y * w;
+      const x = X(p.x), y = X(p.y), pas = p.pas * S;
       const ap = calme ? 1 : Math.max(0, Math.min(1, (ecoule - p.d) * 3));
       if (ap <= 0) continue;
-      const d2 = (x - mx) ** 2 + (y - my) ** 2;
-      const loupe = souris.vue ? Math.exp(-d2 / 5200) : 0;
+      const on = p.i === actif;
+      const loupe = souris.vue && actif < 0 ? Math.exp(-((x - mx) ** 2 + (y - my) ** 2) / 5200) : 0;
       const onde = calme ? 0 : Math.sin(p.x * 9 + p.y * 7 - t * 0.0016) * 0.5 + 0.5;
-      const rad = pas * (0.17 + onde * 0.07 + loupe * 0.22) * ap;
-      hc.globalAlpha = 0.35 + onde * 0.25 + loupe * 0.4;
-      hc.fillStyle = loupe > 0.78 ? '#c24a3a' : '#f2efe7';
+      const rad = pas * p.k * (on ? 0.33 : 0.19 + onde * 0.07 + loupe * 0.2) * ap;
+      hc.globalAlpha = on ? 1 : (actif >= 0 ? 0.28 : 0.35 + onde * 0.25 + loupe * 0.4);
+      hc.fillStyle = on ? '#c24a3a' : '#f2efe7';
       hc.beginPath(); hc.arc(x, y, rad, 0, 6.283); hc.fill();
     }
-    for (let i = pings.length - 1; i >= 0; i--) {
-      const k = (t - pings[i].t) / 1800;
-      if (k > 1) { pings.splice(i, 1); continue; }
-      const x = marge + pings[i].p.x * w, y = marge + pings[i].p.y * w;
-      hc.globalAlpha = 1 - k; hc.strokeStyle = '#c24a3a'; hc.lineWidth = 1;
-      hc.beginPath(); hc.arc(x, y, pas * (0.3 + k * 2.2), 0, 6.283); hc.stroke();
-      hc.fillStyle = '#c24a3a'; hc.beginPath(); hc.arc(x, y, pas * 0.26, 0, 6.283); hc.fill();
+    for (let k = pings.length - 1; k >= 0; k--) {
+      const q = (t - pings[k].t) / 1800;
+      if (q > 1) { pings.splice(k, 1); continue; }
+      const p = pings[k].p, x = X(p.x), y = X(p.y), pas = p.pas * S;
+      hc.globalAlpha = (1 - q) * 0.9; hc.strokeStyle = '#c24a3a'; hc.lineWidth = 1;
+      hc.beginPath(); hc.arc(x, y, pas * (0.3 + q * 2.2), 0, 6.283); hc.stroke();
     }
     hc.globalAlpha = 1;
   }
@@ -140,11 +189,8 @@
   if (calme) { regarder(0); dessinerTrame(0); dessinerHex(0); } else requestAnimationFrame(image);
 
   /* --- ruban des départements --- */
-  const deps = window.RELIQUE_DEPS || [];
-  const piste = (liste) => {
-    const html = liste.map(d => { const i = d.indexOf(' '); return `<span><b>${d.slice(0, i)}</b>${d.slice(i + 1)}</span>`; }).join('');
-    return html + html;
-  };
+  const deps = CARTE.deps;
+  const piste = liste => { const html = liste.map(d => `<span><b>${d.c}</b>${d.n}</span>`).join(''); return html + html; };
   document.getElementById('piste-a').innerHTML = piste(deps.slice(0, 51));
   document.getElementById('piste-b').innerHTML = piste(deps.slice(51).reverse());
 
@@ -196,6 +242,6 @@
   const g = document.querySelector('.glitch');
   if (g && !calme) {
     const coup = () => { g.classList.remove('actif'); void g.offsetWidth; g.classList.add('actif'); setTimeout(coup, 3800 + Math.random() * 4200); };
-    setTimeout(coup, 2400);
+    setTimeout(coup, 3300);
   }
 })();

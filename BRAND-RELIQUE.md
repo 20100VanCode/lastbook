@@ -59,8 +59,11 @@ L'appli est hors-ligne et **ne charge aucune police web** (contrainte du projet)
 - **Site** : `website-fr/logo.svg` (marque seule), `favicon.svg` (sur carré encre, trait
   épaissi pour 16 px), `icon.svg` / `icon-192.png` / `icon-512.png` (sur cercle tramé).
   Sur le site, les pupilles suivent le curseur et les paupières clignent (`site.js`).
-- **Appli** : `web/icon.svg`, `web/favicon.svg` portent encore l'ancienne marque (livre
-  + point brique) — à aligner.
+- **Appli** : même marque, sur tuile aux jetons `--ink`/`--bg` (en-têtes, setup, barre de
+  titre), `web/icon.svg`, `web/favicon.svg`, icônes natives `Lastbook.icns`/`.ico`.
+- **Source unique** : `brand/make_logo.py` génère tout (SVG exact + PNG aplati). Ne pas
+  relancer `packaging/icon/make_icons.py` (icône Lastbook d'origine).
+- **Signature** : le site est un sidequest 20100 VAN CODE — crâne blanc discret en pied de page.
 - **Zone de protection** : 1/4 de la largeur du cercle, tout autour.
 - **Interdits** : dégradé lisse, ombre portée, contour extérieur, inversion sur fond tramé.
 

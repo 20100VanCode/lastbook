@@ -177,15 +177,22 @@ sous forme de proposition vérifiée (17 nov. 2026). Elle n'attend que des codes
 
 ### J4 — Site, packs, distribution _(en cours)_
 - [x] Pack d'un département (carte + adresses), vérifié et installable par setup
-- [x] **Site vitrine français** — `website-fr/` (landing + crédits), marque RELIQUE,
-      chiffres réels, installation en trois étapes, sources et licences
+- [x] **Site vitrine français** — `website-fr/` (landing + crédits), sidequest 20100 VAN CODE,
+      cible Vercel `relique.20100vancode.com` (racine `website-fr/`, `vercel.json`)
+- [x] **Marque yeux-livre** — `brand/make_logo.py` est la source unique : site, appli
+      (`web/` : favicon, icônes, marque des en-têtes) et icônes natives (`Lastbook.icns`,
+      `Lastbook.ico`) ; reste l'icône iPad (`mobile/ipad`)
+- [x] **Landing animée** — intro du logo (le livre s'ouvre, puis les yeux), pupilles qui
+      suivent le curseur, trame vivante, ruban des 101, compteurs ; carte tramée interactive
+      (métropole, Corse, cinq cartouches DROM, survol = département + taille du paquet),
+      générée par `tools/build_site_map_fr.py` depuis le manifeste publié
 - [x] **Manifeste des packs** — `packaging/publish_packs_fr.py` écrit
       `manifest-v1.json` + `SHA256SUMS.txt` (**101 cartes, 202 archives**,
       `manifest.validate` : OK, 8 sommes revérifiées à la main) ;
       hôte de téléchargement configurable (`RELIQUE_DOWNLOAD_HOST`)
 - [ ] Packs Small/Medium/All France + cartes par région
-- [ ] Hébergement des téléchargements (DNS + `_headers`) — le manifeste est prêt,
-      il pointe sur `downloads.relique.fr` à créer
+- [ ] Hébergement des téléchargements — 25 Go, hors de portée de Vercel : stockage objet
+      (Cloudflare R2 proposé) ; le manifeste pointe encore sur `downloads.relique.fr`
 - [ ] Builds Mac/Win/Linux signés
 
 ---
