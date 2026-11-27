@@ -64,15 +64,15 @@ pyz = PYZ(a.pure)
 exe = EXE(pyz, a.scripts, [('X utf8', None, 'OPTION')], exclude_binaries=True, name='Lastbook', console=False, argv_emulation=False, target_arch='arm64', codesign_identity=None, entitlements_file=None)
 coll = COLLECT(exe, a.binaries, a.datas, name='Lastbook')
 ICON = Path(SPECPATH) / 'Lastbook.icns'
-app = BUNDLE(coll, name='Lastbook.app', icon=str(ICON) if ICON.exists() else None, bundle_identifier='local.lastbook.desktop', version='1.1.11', info_plist={
-    'CFBundleDisplayName': 'Lastbook',
-    'CFBundleName': 'Lastbook',
+app = BUNDLE(coll, name='RELIQUE.app', icon=str(ICON) if ICON.exists() else None, bundle_identifier='local.lastbook.desktop', version='1.1.11', info_plist={
+    'CFBundleDisplayName': 'RELIQUE',
+    'CFBundleName': 'RELIQUE',
     'LSApplicationCategoryType': 'public.app-category.reference',
     'LSMinimumSystemVersion': '14.0',   # what numpy's binaries ask for
     'LSRequiresNativeExecution': True,
     'NSHighResolutionCapable': True,
     # Lastbook looks for its library (LastbookData) in these folders; macOS shows these words when it asks to let it look.
-    'NSDocumentsFolderUsageDescription': 'Lastbook looks here for its library, the LastbookData folder. It reads and saves only inside that folder.',
-    'NSDownloadsFolderUsageDescription': 'Lastbook looks here for its library, the LastbookData folder. It reads and saves only inside that folder.',
-    'NSDesktopFolderUsageDescription': 'Lastbook looks here for its library, the LastbookData folder. It reads and saves only inside that folder.',
+    'NSDocumentsFolderUsageDescription': "RELIQUE cherche ici sa bibliothèque, le dossier LastbookData. Elle ne lit et n'enregistre que dans ce dossier.",
+    'NSDownloadsFolderUsageDescription': "RELIQUE cherche ici sa bibliothèque, le dossier LastbookData. Elle ne lit et n'enregistre que dans ce dossier.",
+    'NSDesktopFolderUsageDescription': "RELIQUE cherche ici sa bibliothèque, le dossier LastbookData. Elle ne lit et n'enregistre que dans ce dossier.",
 })

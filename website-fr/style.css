@@ -248,13 +248,23 @@ main > .bloc { max-width: var(--max); margin: 0 auto; padding: clamp(80px, 12vw,
 @keyframes retracer { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
 .lueur p { color: var(--texte); font-size: .94rem; margin: 0; }
 
+/* --- téléchargement --- */
+
+.telecharger { margin-bottom: 40px; padding-bottom: 34px; border-bottom: 1px solid var(--ligne); }
+.fiche { margin: 26px 0 0; display: grid; gap: 0; }
+.fiche div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 10px 0; border-top: 1px solid var(--ligne); }
+.fiche dt { font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--texte); padding-top: 3px; }
+.fiche dd { margin: 0; font-size: .92rem; }
+.fiche code { font-family: var(--mono); font-size: .72rem; color: var(--texte); word-break: break-all; }
+
 /* --- étapes --- */
 
 .fond { position: relative; }
 .deux { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); column-gap: clamp(30px, 6vw, 80px); }
 .deux > .collant { align-self: start; position: sticky; top: 120px; }
 .deux > .etapes { margin-top: 0; }
-.deux > .note { grid-column: 2; }
+.deux > .note, .deux > .telecharger, .deux > .etapes { grid-column: 2; }
+.deux > .collant { grid-row: 1 / span 3; }
 .etapes { --p: 0; list-style: none; margin: 48px 0 0; padding: 0; position: relative; }
 .etapes::before, .etapes::after { content: ""; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px; background: var(--ligne); }
 .etapes::after { background: var(--accent); transform-origin: top; transform: scaleY(var(--p)); }
@@ -299,7 +309,8 @@ th { text-transform: uppercase; letter-spacing: .1em; font-size: .72rem; color: 
   .carte, .deux { grid-template-columns: 1fr; }
   .deux > .collant { position: static; }
   .deux > .etapes { margin-top: 40px; }
-  .deux > .note { grid-column: 1; }
+  .deux > .note, .deux > .telecharger, .deux > .etapes { grid-column: 1; }
+  .deux > .collant { grid-row: auto; }
 }
 @media (max-width: 640px) {
   .bar nav { display: none; }
