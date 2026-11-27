@@ -15,7 +15,7 @@ Branche de travail : `relique-fr` (syncable avec `Immortal-Protocols/lastbook`).
 | **J2b** Lot packs | **101 / 101** | cartes + adresses + cultures + bâti pour tout le territoire ; **0 pack défectueux** (25,2 Go), 101 avec cultures, 101 avec bâti |
 | **J2b** Lot — faults corrigées | — | recherche IGN insensible à la casse (`.PRJ` majuscule sur exFAT), `._` AppleDouble ignorés, bâti BD TOPO 2.2 (`BATI_INDIFFERENCIE`), terrain (en-tête `.asc` tolérant), Paris sans parcelle pérenne |
 | **J3** Contenus | **fait** | **14 besoins** rédigés en français, 41 documents sources, **387 références vérifiées** |
-| **J4** Site + distribution | **en cours** | site vitrine FR (`website-fr/`), **manifeste des 101 cartes** (202 archives, `validate` : OK, sommes revérifiées) ; reste hébergement (`downloads.relique.fr`) et builds signés |
+| **J4** Site + distribution | **en cours** | site vitrine FR (`website-fr/`), **manifeste des 101 cartes** (202 archives, `validate` : OK, sommes revérifiées) ; hébergement R2 en cours d'envoi (`relique-downloads.relique.workers.dev`) ; reste builds signés |
 
 - **Tests** : 338, dont 2 échecs PDF préexistants (identiques sur `main` propre).
 - **Branche** : `relique-fr`, poussée sur `20100VanCode/lastbook` ; `main` reste le miroir upstream.
@@ -191,8 +191,12 @@ sous forme de proposition vérifiée (17 nov. 2026). Elle n'attend que des codes
       `manifest.validate` : OK, 8 sommes revérifiées à la main) ;
       hôte de téléchargement configurable (`RELIQUE_DOWNLOAD_HOST`)
 - [ ] Packs Small/Medium/All France + cartes par région
-- [ ] Hébergement des téléchargements — 25 Go, hors de portée de Vercel : stockage objet
-      (Cloudflare R2 proposé) ; le manifeste pointe encore sur `downloads.relique.fr`
+- [ ] Hébergement des téléchargements — **Cloudflare R2** (bucket `relique-packs`, Europe de
+      l'Ouest) servi par le Worker `relique-downloads` (GET/HEAD, `Range`, 206) sur
+      `https://relique-downloads.relique.workers.dev` ; 202 archives = **12,8 Go**, envoi par
+      `tools/upload_r2_fr.py` (reprise sur journal, manifeste publié en dernier sous
+      `release/`). Hôte inscrit en dur dans `engine/setup/{download,manifest}.py`. Domaine
+      propre impossible tant que la zone DNS de 20100vancode.com reste chez Vercel
 - [ ] Builds Mac/Win/Linux signés
 
 ---

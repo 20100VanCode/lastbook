@@ -11,9 +11,10 @@ from pathlib import Path
 from . import download
 from ..regions import is_known_id
 
-REMOTE = 'https://downloads.lastbook.org/manifest-v1.json'
+RELIQUE_HOST = 'relique-downloads.relique.workers.dev'   # lots RELIQUE : R2 derrière un Worker
+REMOTE = f'https://{RELIQUE_HOST}/release/manifest-v1.json'
 SHA = re.compile(r'^[0-9a-f]{64}$')
-LIBRARY_HOSTS = frozenset({'downloads.lastbook.org'} | (   # packs and state maps come from the download site
+LIBRARY_HOSTS = frozenset({'downloads.lastbook.org', RELIQUE_HOST} | (   # packs and state maps come from the download site
     {os.environ['RELIQUE_DOWNLOAD_HOST']} if os.environ.get('RELIQUE_DOWNLOAD_HOST') else set()))
 MODEL_HOSTS = frozenset({'huggingface.co'})             # the model from Hugging Face only (it redirects to its own CDN hosts)
 

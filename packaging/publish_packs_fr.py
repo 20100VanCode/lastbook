@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Écrit le manifeste des packs RELIQUE (départements) et le SHA256SUMS.txt.
 
-  RELIQUE_DOWNLOAD_HOST=downloads.relique.fr python3 packaging/publish_packs_fr.py
+  python3 packaging/publish_packs_fr.py   # hôte par défaut : le Worker R2 de RELIQUE
 
 Lit chaque `FR-*/manifest-fragment.json`, remplace l'hôte d'origine des fichiers par
 `--base` (ou `RELIQUE_DOWNLOAD_BASE`), recalcule taille et SHA-256 depuis le fichier
@@ -48,7 +48,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--packs', default='/Volumes/EXTRADATA/RELIQUE/data/packs')
     ap.add_argument('--out', default='/Volumes/EXTRADATA/RELIQUE/data/release')
-    ap.add_argument('--base', default=os.environ.get('RELIQUE_DOWNLOAD_BASE', 'https://downloads.relique.fr'))
+    ap.add_argument('--base', default=os.environ.get('RELIQUE_DOWNLOAD_BASE', 'https://relique-downloads.relique.workers.dev'))
     a = ap.parse_args()
 
     packs_root, out = Path(a.packs), Path(a.out)
