@@ -154,3 +154,11 @@ html.plat-mac.in-app .s-top{padding-top:30px}   /* below the traffic lights of a
 .s-maplabel{display:block;margin:16px 0 8px;font-size:17px;font-weight:650}
 .s-map-panel .s-select{max-width:none;min-height:56px;font-size:18px}
 .s-map-panel .s-hint{margin-top:10px}
+
+/* RELIQUE : carte des départements */
+.s-carte{position:relative;margin:14px 0 6px;max-width:560px}
+.s-carte canvas{display:block;width:100%;touch-action:manipulation}
+.s-bulle{position:absolute;pointer-events:none;transform:translate(-50%,calc(-100% - 14px));white-space:nowrap;padding:8px 12px;border-radius:10px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);font-size:14px}
+.s-bulle b{display:block;font-weight:650}
+.s-bulle span{display:block;color:var(--ink2);font-variant-numeric:tabular-nums}
+#mapHint b{color:var(--ink)}

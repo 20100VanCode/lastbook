@@ -340,7 +340,7 @@ class Setup:
     def ai_fit(self, hw):
         m = self.manifest.model()
         if not m:
-            return {'fits': False, 'needs_bytes': None, 'estimate': True, 'why': 'No local AI is offered for this version.'}
+            return {'fits': False, 'needs_bytes': None, 'estimate': True, 'why': 'Aucune IA locale n’est proposée pour cette version.'}
         if self.ai_measure:
             return self.ai_measure
         path = self._model_path_here()
@@ -372,7 +372,7 @@ class Setup:
         need = {p['id']: install.need_bytes(p, None) for p in available}
         map_need = {x['id']: _map_need(x, ()) for x in self.manifest.current.get('maps', []) if x['available']}
         if not packs:
-            return {'pack': None, 'ai': False, 'folder': str(parent), 'need_bytes': need, 'why': 'No library is ready to download yet.'}
+            return {'pack': None, 'ai': False, 'folder': str(parent), 'need_bytes': need, 'why': 'Aucune bibliothèque n’est encore prête au téléchargement.'}
         margin = _margin(total)
         choice, folder, elsewhere = None, parent, None
         for p in packs:        # the disk that holds the home folder (or the open library) whenever anything fits there
@@ -390,7 +390,7 @@ class Setup:
         if not choice:
             small = packs[-1]
             return {'pack': None, 'ai': False, 'folder': str(parent), 'need_bytes': need,
-                    'why': f'The smallest library, {small["title"]}, needs {_gb(need[small["id"]])} free, and this computer has {_gb(free)} free.'}
+                    'why': f'La plus petite bibliothèque, {small["title"]}, demande {_gb(need[small["id"]])} libres, et cet ordinateur en a {_gb(free)}.'}
         if elsewhere:
             home_free = free
             free, margin = elsewhere['free_bytes'], _margin(elsewhere['total_bytes'])
@@ -398,14 +398,14 @@ class Setup:
         ai = bool(model and hw['ai']['fits'] and left >= model['size'] + margin)
         if elsewhere:
             name = elsewhere.get('name') or Path(elsewhere['path']).name or elsewhere['path']
-            why = (f'This computer’s own disk has {_gb(home_free)} free, not enough for any library, so {choice["title"]} goes on {name}. '
-                   'Keep that disk connected: Lastbook reads the library from it.')
+            why = (f'Le disque de cet ordinateur n’a que {_gb(home_free)} libres, trop peu pour une bibliothèque : {choice["title"]} ira sur {name}. '
+                   'Gardez ce disque branché : RELIQUE y lit la bibliothèque.')
         else:
-            why = 'Small is selected to get started. You can choose a larger library.'
+            why = f'{choice["title"]} est choisie pour commencer.'
         if self.default_why and not elsewhere and not self.current:
             why = self.default_why + ' ' + why
         if model and hw['ai']['fits'] and not ai:
-            why += ' The local AI fits this computer’s memory, but not on the disk as well.'
+            why += ' L’IA locale tient dans la mémoire de cet ordinateur, mais pas aussi sur le disque.'
         elif model and not hw['ai']['fits']:
             why += ' ' + hw['ai']['why']
         return {'pack': choice['id'], 'ai': ai, 'folder': str(folder), 'need_bytes': need, 'map_need_bytes': map_need, 'address_need_bytes': {x['id']: _map_need(x, ()) for x in self.manifest.current.get('address_indexes', []) if x['available']}, 'why': why}

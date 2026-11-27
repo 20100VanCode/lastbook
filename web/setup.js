@@ -227,7 +227,7 @@
 
     main.innerHTML = `${c ? `<button class="s-link" id="toManage">${ico('back')}<span>Bibliothèque et IA locale</span></button>` : ''}
       <h1>${c ? 'Changer de bibliothèque' : 'Configurer RELIQUE'}</h1>
-      ${c ? '' : '<p class="lead">Choisissez votre région et votre bibliothèque. RELIQUE les télécharge pour un usage hors-ligne.</p>'}
+      ${c ? '' : '<p class="lead">Choisissez votre département. RELIQUE télécharge sa carte et la bibliothèque pour un usage hors-ligne.</p>'}
       ${computer()}
       ${c ? '' : recommendLine()}
       ${found ? `<h2>Trouvé sur cet ordinateur</h2><div class="s-founds">${found}</div>` : ''}
@@ -252,34 +252,104 @@
     mapSection();
     summary();
   }
-  /* Map geometry and address indexes are separate downloads, chosen by state. */
-  function mapSection() {
-    const box = $('#mapBox'), now = mapNow();
-    if (!box) return;
-    main.querySelectorAll('[data-pack-summary]').forEach(el => { el.textContent = packSummary(packById(el.dataset.packSummary)) });
-    const selected = selectedState();
-    const opts = maps().map(m => {
-      const a = addressById(m.id), included = now === 'us' || m.id === now;
-      const addressIncluded = ((cur() || {}).address_indexes || []).includes(m.id);
-      const off = !included && m.available === false;
-      const bytes = (included ? 0 : packDl(m)) + (a && a.available !== false && !addressIncluded ? packDl(a) : 0);
-      const details = off ? 'bientôt' : bytes ? size(bytes) + ' à télécharger' : 'inclus';
-      return `<option value="${esc(m.id)}"${selected === m.id ? ' selected' : ''}${off ? ' disabled' : ''}>${esc(m.title)} — ${details}</option>`;
-    }).join('');
-    const sel = mapById(selected), a = addressAdds();
+  /* Map geometry and address indexes are separate downloads, chosen by state.
+     RELIQUE : le département se choisit sur une carte tramée (carte.js, la même que le site), la liste reste pour le clavier. */
+  const CARTE = window.RELIQUE_CARTE || null;
+  const carteDep = i => CARTE && CARTE.deps[i] ? 'FR-' + CARTE.deps[i].c : null;
+  function mapCost(id) {
+    const now = mapNow(), m = mapById(id), a = addressById(id);
+    if (!m) return null;
+    const included = now === 'us' || id === now, addressIncluded = ((cur() || {}).address_indexes || []).includes(id);
+    const off = !included && m.available === false;
+    const bytes = (included ? 0 : packDl(m)) + (a && a.available !== false && !addressIncluded ? packDl(a) : 0);
+    return { m, off, bytes, details: off ? 'bientôt' : bytes ? size(bytes) + ' à télécharger' : 'inclus' };
+  }
+  function mapHint() {
+    const now = mapNow(), selected = selectedState(), sel = mapById(selected), a = addressAdds();
     const mapIncluded = now === 'us' || selected === now;
     const bytes = (sel && !mapIncluded ? packDl(sel) : 0) + (a ? packDl(a) : 0);
     const disk = (sel && !mapIncluded ? sel.installed_bytes || 0 : 0) + (a ? a.installed_bytes || 0 : 0);
     const unavailable = selected && addresses().length && (!addressById(selected) || addressById(selected).available === false);
-    let hint = !sel ? 'Sélectionnez votre région pour continuer.' : bytes ? `${size(bytes)} à télécharger · ${size(disk)} sur le disque${mapIncluded && a ? '. Votre carte est déjà incluse\u00a0; seul l’index d’adresses est téléchargé.' : ''}` : 'La carte de votre région et l’index d’adresses disponible sont déjà inclus.';
-    if (unavailable) hint = (bytes ? `${size(bytes)} à télécharger · ${size(disk)} sur le disque.` : 'La carte de votre région est déjà incluse.') + ' La recherche d’adresses n’est pas encore disponible pour cette région.';
-    box.innerHTML = `<h2>${ico('map')}Votre carte locale</h2>
-      <p class="s-mapnote">Rues locales, bâtiments, eau et lieux d’aide. Disponible hors-ligne.</p>
-      ${now === 'us' ? '<p class="s-mapnote">«\u00a0Tout\u00a0» inclut toutes les cartes de région. Choisissez votre région pour la recherche d’adresses hors-ligne.</p>' : ''}
-      <label class="s-maplabel" for="mapSel">Choisissez votre région</label>
-      <select id="mapSel" class="s-select" required aria-describedby="mapHint"><option value="" disabled${selected ? '' : ' selected'}>Sélectionnez une région</option>${opts}</select>
-      <p class="s-hint" id="mapHint">${hint}</p>`;
-    $('#mapSel').onchange = e => { choice.map = e.target.value; shortfall = null; mapSection(); summary(); $('#mapSel').focus() };
+    if (!sel) return 'Cliquez sur votre département pour continuer.';
+    let hint = `<b>${esc(sel.title)}</b> · ` + (bytes ? `${size(bytes)} à télécharger · ${size(disk)} sur le disque` : 'déjà inclus');
+    if (unavailable) hint += ' · la recherche d’adresses n’est pas encore disponible ici';
+    return hint;
+  }
+  function chooseMap(id) {
+    const c = mapCost(id);
+    if (!c || c.off) return;
+    choice.map = id; shortfall = null;
+    const sel = $('#mapSel'); if (sel) sel.value = id;
+    $('#mapHint').innerHTML = mapHint();
+    if (carteDraw) carteDraw();
+    summary();
+  }
+  let carteDraw = null;
+  function mapSection() {
+    const box = $('#mapBox');
+    if (!box) return;
+    main.querySelectorAll('[data-pack-summary]').forEach(el => { el.textContent = packSummary(packById(el.dataset.packSummary)) });
+    const selected = selectedState();
+    const opts = maps().map(m => { const c = mapCost(m.id); return `<option value="${esc(m.id)}"${selected === m.id ? ' selected' : ''}${c.off ? ' disabled' : ''}>${esc(m.title)} — ${c.details}</option>` }).join('');
+    box.innerHTML = `<h2>${ico('map')}Votre département</h2>
+      <p class="s-mapnote">Rues, bâtiments, eau, relief, cultures et adresses de votre département. Disponible hors-ligne.</p>
+      ${CARTE ? `<div class="s-carte"><canvas id="mapCv" role="img" aria-label="Carte des départements : cliquez sur le vôtre"></canvas><div class="s-bulle" id="mapTip" hidden></div></div>` : ''}
+      <p class="s-hint" id="mapHint" aria-live="polite">${mapHint()}</p>
+      <label class="s-maplabel" for="mapSel">${CARTE ? 'Ou choisissez dans la liste' : 'Choisissez votre département'}</label>
+      <select id="mapSel" class="s-select" required><option value="" disabled${selected ? '' : ' selected'}>Sélectionnez un département</option>${opts}</select>`;
+    $('#mapSel').onchange = e => chooseMap(e.target.value);
+    carteDraw = CARTE ? carte($('#mapCv'), $('#mapTip')) : null;
+  }
+  function carte(cv, tip) {
+    const ctx = cv.getContext('2d'), DPR = Math.min(devicePixelRatio || 1, 2);
+    const pts = [];
+    const pasM = CARTE.groupes[0].pas;
+    CARTE.groupes.forEach(g => g.pts.forEach(([x, y, i]) => pts.push({ x, y, i, pas: g.pas, k: g.pas < pasM ? 1.45 : 1 })));
+    let W = 0, H = 0, S = 1, M = 0, hover = -1;
+    const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    const X = v => M + v * S;
+    function resize() {
+      W = cv.getBoundingClientRect().width || 480; M = W * 0.015; S = W - 2 * M; H = S * CARTE.h + 2 * M;
+      cv.style.height = H + 'px'; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); draw();
+    }
+    function find(px, py) {
+      let best = -1, bd = Infinity;
+      for (const p of pts) { const d = (X(p.x) - px) ** 2 + (X(p.y) - py) ** 2, lim = (p.pas * S * 1.3) ** 2; if (d < lim && d < bd) { bd = d; best = p.i } }
+      if (best < 0) for (const c of CARTE.cartouches) { const [x, y, w, h] = c.b; if (px > X(x) && px < X(x + w) && py > X(y) && py < X(y + h)) return c.i }
+      return best;
+    }
+    function draw() {
+      const ink = css('--ink') || '#111', line = css('--line') || '#ccc', acc = css('--accent') || '#c24a3a', ink3 = css('--ink3') || '#777';
+      const sel = (CARTE.deps.findIndex(d => 'FR-' + d.c === selectedState()));
+      ctx.clearRect(0, 0, W, H);
+      ctx.font = `${Math.max(10, S * 0.014)}px ui-monospace, Menlo, monospace`;
+      for (const c of CARTE.cartouches) {
+        const [x, y, w, h] = c.b, on = c.i === sel || c.i === hover;
+        ctx.strokeStyle = on ? acc : line; ctx.lineWidth = 1; ctx.strokeRect(X(x) + .5, X(y) + .5, w * S - 1, h * S - 1);
+        ctx.fillStyle = on ? acc : ink3; ctx.fillText(CARTE.deps[c.i].c, X(x) + S * 0.012, X(y + h) - S * 0.012);
+      }
+      for (const p of pts) {
+        const on = p.i === sel, hv = p.i === hover;
+        ctx.globalAlpha = on || hv ? 1 : (sel >= 0 || hover >= 0 ? 0.32 : 0.55);
+        ctx.fillStyle = on ? acc : hv ? acc : ink;
+        ctx.beginPath(); ctx.arc(X(p.x), X(p.y), p.pas * S * p.k * (on ? 0.34 : hv ? 0.3 : 0.22), 0, 6.283); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    cv.addEventListener('pointermove', e => {
+      const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, i = find(px, py);
+      if (i !== hover) { hover = i; draw() }
+      cv.style.cursor = i >= 0 ? 'pointer' : 'default';
+      const id = carteDep(i), c = id && mapCost(id);
+      if (!c) { tip.hidden = true; return }
+      tip.innerHTML = `<b>${esc(c.m.title)}</b><span>${c.details}</span>`;
+      tip.style.left = Math.max(90, Math.min(W - 90, px)) + 'px'; tip.style.top = py + 'px'; tip.hidden = false;
+    });
+    cv.addEventListener('pointerleave', () => { hover = -1; tip.hidden = true; draw() });
+    cv.addEventListener('click', e => { const r = cv.getBoundingClientRect(), id = carteDep(find(e.clientX - r.left, e.clientY - r.top)); if (id) chooseMap(id) });
+    new ResizeObserver(resize).observe(cv);
+    resize();
+    return draw;
   }
   function summary() {
     const { dl, need } = plan(), d = diskFor(folder), free = d ? d.free_bytes : null;
@@ -296,7 +366,7 @@
     b.disabled = !need || !!short || mapMissing();
     const newPack = c && packNeedsInstall(packById(choice.pack)), newAi = c && choice.ai && !c.model, newMap = c && mapAdds(), newAddresses = c && addressAdds();
     const parts = [newPack && packById(choice.pack).title, newAi && 'l’IA locale', newMap && `la carte ${newMap.title}`, newAddresses && !newMap && 'recherche d’adresses hors-ligne'].filter(Boolean);
-    b.textContent = mapMissing() ? 'Choisissez votre région pour continuer' : !c ? 'Télécharger et installer' : parts.length ? 'Obtenir ' + parts.join(parts.length > 2 ? ', ' : ' et ').replace(/, ([^,]*)$/, ' et $1') : 'Rien à ajouter';
+    b.textContent = mapMissing() ? 'Choisissez votre département pour continuer' : !c ? 'Télécharger et installer' : parts.length ? 'Obtenir ' + parts.join(parts.length > 2 ? ', ' : ' et ').replace(/, ([^,]*)$/, ' et $1') : 'Rien à ajouter';
     if (newPack && choice.pack === c.pack && !mapMissing()) b.textContent = 'Télécharger et installer la mise à jour';
     const ch = $('#chFolder'); if (ch) ch.onclick = pickFolder;
   }

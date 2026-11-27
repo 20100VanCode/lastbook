@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RELIQUE — Le savoir qui survit. Bibliothèque hors-ligne, France &amp; DOM-TOM</title>
-<meta name="description" content="RELIQUE est une bibliothèque de survie hors-ligne : cartes des 101 départements, adresses, guides rédigés en français et encyclopédies, sur un seul ordinateur, sans internet.">
+<meta name="description" content="RELIQUE est une bibliothèque de survie hors-ligne : cartes des 101 départements, adresses, guides rédigés en français et une IA locale facultative, sur un seul ordinateur, sans internet. Code ouvert.">
 <meta name="theme-color" content="#111111">
 <meta name="color-scheme" content="dark">
 <meta name="author" content="20100 VAN CODE">
 <meta property="og:title" content="RELIQUE — Le savoir qui survit.">
-<meta property="og:description" content="Bibliothèque hors-ligne : 101 départements, adresses, guides et encyclopédies. Sans internet.">
+<meta property="og:description" content="Bibliothèque hors-ligne : 101 départements, adresses, guides, IA locale. Sans internet, code ouvert.">
 <meta property="og:image" content="https://relique.20100vancode.com/icon-512.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -59,11 +59,11 @@
       <p class="kicker">Bibliothèque hors-ligne <span>—</span> France &amp; DOM-TOM</p>
       <h1 id="titre" class="cinetique"><span>Le</span> <span>savoir</span> <span>qui</span> <span class="glitch" data-t="survit.">survit.</span></h1>
       <p class="lede">
-        Les cartes des 101 départements, les adresses, des guides rédigés en français et des
-        encyclopédies, sur un seul ordinateur. Elle fonctionne quand l'internet et le téléphone tombent.
+        Les cartes des 101 départements, les adresses, des guides rédigés en français et une IA
+        locale facultative, sur un seul ordinateur. Elle fonctionne quand l'internet et le téléphone tombent.
       </p>
       <p class="cta">
-        <a class="bouton" href="https://relique-downloads.relique.workers.dev/app/RELIQUE-1.1.11-mac-arm64.dmg" download>Télécharger pour Mac</a>
+        <a class="bouton" href="https://relique-downloads.relique.workers.dev/app/RELIQUE-1.1.12-mac-arm64.dmg" download>Télécharger pour Mac</a>
         <a class="bouton ghost" href="#contenu">Voir le contenu</a>
       </p>
     </div>
@@ -116,9 +116,9 @@
         <p>Quatorze besoins traités en français&nbsp;: eau, alimentation, cyclone, abri, énergie, premiers secours, santé, réparation… Chaque fiche dit ce que dit la source, et quand appeler.</p>
       </article>
       <article class="lueur reveler">
-        <div class="tete"><span class="no">04</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="8" width="7" height="32" rx="1"/><rect x="16" y="12" width="7" height="28" rx="1"/><path d="M27 13l6-2 8 28-6 2z"/><path d="M4 42h40"/></svg></div>
-        <h3>Encyclopédies</h3>
-        <p>Des ouvrages de référence consultables sans réseau, indexés pour la recherche plein texte, en français.</p>
+        <div class="tete"><span class="no">04</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="12" width="24" height="24" rx="4"/><path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6"/><path d="M19 28l5-9 5 9M21 25h6"/></svg></div>
+        <h3>IA locale</h3>
+        <p>En option, une IA qui tourne sur l'ordinateur, sans réseau&nbsp;: elle répond en mots simples à partir des documents de la bibliothèque et cite ses pages. Rien ne sort de la machine. Demande environ 22&nbsp;Go de mémoire.</p>
       </article>
     </div>
   </section>
@@ -129,12 +129,12 @@
       <h2>Installer, vérifier, débrancher.</h2>
     </div>
     <div class="telecharger reveler" id="telecharger">
-      <a class="bouton" href="https://relique-downloads.relique.workers.dev/app/RELIQUE-1.1.11-mac-arm64.dmg" download>Télécharger RELIQUE pour Mac</a>
+      <a class="bouton" href="https://relique-downloads.relique.workers.dev/app/RELIQUE-1.1.12-mac-arm64.dmg" download>Télécharger RELIQUE pour Mac</a>
       <dl class="fiche">
-        <div><dt>Version</dt><dd>1.1.11</dd></div>
+        <div><dt>Version</dt><dd>1.1.12</dd></div>
         <div><dt>Système</dt><dd>macOS 14 ou plus récent, puce Apple (M1 et suivantes)</dd></div>
         <div><dt>Taille</dt><dd>28 Mo, puis les départements choisis</dd></div>
-        <div><dt>SHA-256</dt><dd><code>a5c351bc0b4105e867b110448b70ac4e5a9cc88d5a9d26492d78c1a0b60923d1</code></dd></div>
+        <div><dt>SHA-256</dt><dd><code>b369f4c1c4932212a80b6d464460c7ef499d576053c45918de1743f13652922e</code></dd></div>
       </dl>
       <p class="note">L'application n'est pas encore signée par Apple. À la première ouverture&nbsp;: clic droit sur RELIQUE, puis <em>Ouvrir</em>. Windows et Linux suivront.</p>
     </div>
@@ -175,6 +175,11 @@
         Croix-Rouge, Service-Public.
       </p>
       <p class="sous">Chaque fond de carte porte sa mention de source et de date. Le détail figure dans la page <a href="credits.html">crédits</a>.</p>
+      <div class="libre">
+        <h3>Code ouvert</h3>
+        <p class="sous">Le code de RELIQUE est public, sous licence MIT&nbsp;: l'application, les outils qui fabriquent les cartes et les guides, tout se lit et se vérifie. Une bibliothèque de survie ne doit dépendre de personne.</p>
+        <a class="bouton ghost" href="https://github.com/20100VanCode/lastbook/tree/relique-fr" rel="noopener">Voir le code sur GitHub</a>
+      </div>
     </div>
   </section>
 
@@ -193,7 +198,7 @@
   <p class="mot" aria-label="RELIQUE"><span>R</span><span>E</span><span>L</span><span>I</span><span>Q</span><span>U</span><span>E</span></p>
   <div class="pied-bas">
     <p>Le savoir qui survit.</p>
-    <p>Bibliothèque hors-ligne — France &amp; DOM-TOM. Données sous licence ouverte. <a href="credits.html">Crédits</a></p>
+    <p>Bibliothèque hors-ligne — France &amp; DOM-TOM. Données sous licence ouverte. <a href="credits.html">Crédits</a> · <a href="https://github.com/20100VanCode/lastbook/tree/relique-fr" rel="noopener">Code source (MIT)</a></p>
     <a class="vancode" href="https://20100vancode.com" rel="noopener"><img src="img/vancode.png" alt="" width="36" height="34"><span>Une sidequest <b>20100 VAN CODE</b></span></a>
   </div>
 </footer>

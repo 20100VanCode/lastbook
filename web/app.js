@@ -120,7 +120,7 @@ const learnTopics = () => LEARN_ORDER.map(topicById).filter(Boolean).concat((TOP
 /* ------------------------------------------------------------ helpers -- */
 const fmtDur = s => { if (!s) return ''; s = Math.round(s); const h = s / 3600 | 0, m = (s % 3600) / 60 | 0; return h ? `${h} h ${m} min` : m ? `${m} min` : `${s} s` };
 const clock = s => { s = Math.max(0, Math.round(s || 0)); const h = s / 3600 | 0, m = (s % 3600) / 60 | 0, x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0') };
-const here = () => location.hash || '#/videos';
+const here = () => location.hash || '#/guides';   // RELIQUE : pas de vidéos, l'accueil est les guides
 const fromQ = () => 'from=' + encodeURIComponent(here());
 const pageImg = (id, p, w) => `/api/page/${encodeURIComponent(id)}/${p || 1}.png?w=${w}`;
 const hostOf = u => { try { return new URL(u).host } catch { return u } };   // a web address shown as its site only
@@ -431,7 +431,7 @@ async function home() {
     <h1>De quoi avez-vous besoin\u00a0?</h1>
     <p class="lead">Choisissez ce qui se passe, recherchez avec vos propres mots ou posez une question à la bibliothèque.</p>
     ${searchBox('bigQ', '', innerWidth < 500 ? 'ex. faire bouillir de l’eau' : 'ex. faire bouillir de l’eau, coupure profonde, plus de courant')}
-    <div class="chips examples" aria-label="Recherches d’exemple">${['boil water', 'cut won’t stop bleeding', 'fridge after power cut', 'burn', 'toilet not working', 'smell gas'].map(x => `<a class="chip" href="#/search?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join('')}</div>
+    <div class="chips examples" aria-label="Recherches d’exemple">${['eau potable', 'saignement', 'congélateur coupure', 'brûlure', 'cyclone', 'odeur de gaz'].map(x => `<a class="chip" href="#/search?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join('')}</div>
   </section>
   ${secHead('Besoin d’aide maintenant')}
   <div class="needs">${nowTopics().map(tile).join('')}</div>

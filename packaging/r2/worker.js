@@ -1,11 +1,11 @@
 // RELIQUE — Worker de téléchargement : sert le bucket R2 `relique-packs` (liaison PACKS).
-// GET/HEAD uniquement, clés maps/ addresses/ release/ app/, Range (206) pour la reprise.
+// GET/HEAD uniquement, clés maps/ addresses/ release/ app/ packs/, Range (206) pour la reprise.
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Méthode non permise', { status: 405, headers: { allow: 'GET, HEAD' } });
     const key = decodeURIComponent(url.pathname.slice(1));
-    if (!/^(maps|addresses|release|app)\/[A-Za-z0-9._-]+$/.test(key)) return new Response('RELIQUE — téléchargements. https://relique.20100vancode.com', { status: key ? 404 : 200, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+    if (!/^(maps|addresses|release|app|packs)\/[A-Za-z0-9._-]+$/.test(key)) return new Response('RELIQUE — téléchargements. https://relique.20100vancode.com', { status: key ? 404 : 200, headers: { 'content-type': 'text/plain; charset=utf-8' } });
     const range = req.headers.get('range');
     const obj = req.method === 'HEAD' ? await env.PACKS.head(key) : await env.PACKS.get(key, { range: req.headers, onlyIf: req.headers });
     if (!obj) return new Response('Introuvable', { status: 404 });

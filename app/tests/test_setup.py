@@ -1281,7 +1281,7 @@ class Recommend(Base):
         with mock.patch.object(hardware, 'disk_of', lambda p: (10 ** 8, 10 ** 11)):
             r = s.recommend(self.hw(64 * 2 ** 30, 10 ** 8))
         self.assertIsNone(r['pack'])
-        self.assertIn('free', r['why'])
+        self.assertIn('libres', r['why'])
         with mock.patch.object(hardware, 'disk_of', lambda p: (10 ** 12, 2 * 10 ** 12)):
             r = s.recommend(self.hw(8 * 2 ** 30, 10 ** 12))
         self.assertEqual((r['pack'], r['ai']), ('small', False))
@@ -1306,11 +1306,11 @@ class Recommend(Base):
             r = s.recommend(hw)
             self.assertEqual((r['pack'], r['folder']), ('small', str(self.parent)))
             self.assertTrue(r['ai'])
-            self.assertIn('Small is selected', r['why'])
+            self.assertIn('est choisie pour commencer', r['why'])
         with mock.patch.object(hardware, 'disk_of', lambda p: (10 * 10 ** 9, 8 * 10 ** 12)), mock.patch.object(api, '_same_disk', same):
             r = s.recommend({**hw, 'disks': [{'path': str(self.home), 'free_bytes': 10 ** 10, 'total_bytes': 8 * 10 ** 12}, ext]})
             self.assertEqual((r['pack'], r['folder']), ('small', str(Path('/Volumes/Ext'))))
-            self.assertIn('Keep that disk connected', r['why'])
+            self.assertIn('Gardez ce disque branché', r['why'])
 
     def test_disk_detection_never_scans_unselected_drives(self):
         original_stat = Path.stat

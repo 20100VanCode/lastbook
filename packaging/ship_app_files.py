@@ -62,13 +62,20 @@ def main():
         if p.is_file() and p.name not in EDITS['never_ship'] and p.name != '.DS_Store':
             shutil.copyfile(p, out / 'web' / p.name)
             written.append(out / 'web' / p.name)
-    for rel in ['gaps.json'] + [f'topics/{p.name}' for p in sorted((ROOT / 'content' / 'topics').glob('*.json'))]:
-        data = clean(json.loads((ROOT / 'content' / rel).read_text(encoding='utf-8')))
+    # RELIQUE : les guides français de content-fr/topics remplacent ceux de content/ (leurs manques ne s'appliquent pas)
+    fr = ROOT / 'content-fr' / 'topics'
+    src = ROOT / 'content-fr' if fr.is_dir() else ROOT / 'content'
+    if fr.is_dir():
+        (out / 'content' / 'gaps.json').write_text('{}', encoding='utf-8')
+        written.append(out / 'content' / 'gaps.json')
+    rels = ([] if fr.is_dir() else ['gaps.json']) + [f'topics/{p.name}' for p in sorted((src / 'topics').glob('*.json')) if not p.name.startswith('._')]
+    for rel in rels:
+        data = clean(json.loads((src / rel).read_text(encoding='utf-8')))
         if rel == 'gaps.json':
             data.pop('_about', None)
         (out / 'content' / rel).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding='utf-8')
         written.append(out / 'content' / rel)
-    bad = [str(EDITS['text'].keys() - used)] if EDITS['text'].keys() - used else []    # an edit that matched nothing: the guide changed, so look again
+    bad = [str(EDITS['text'].keys() - used)] if EDITS['text'].keys() - used and not fr.is_dir() else []    # an edit that matched nothing: the guide changed, so look again
     for p in written:
         m = LEFT.search(p.read_text(encoding='utf-8', errors='replace'))
         if not m and p.parent.name == 'web' and p.suffix in ('.js', '.html', '.css'):
