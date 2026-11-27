@@ -197,7 +197,12 @@ sous forme de proposition vérifiée (17 nov. 2026). Elle n'attend que des codes
       `tools/upload_r2_fr.py` (reprise sur journal, manifeste publié en dernier sous
       `release/`). Hôte inscrit en dur dans `engine/setup/{download,manifest}.py`. Domaine
       propre impossible tant que la zone DNS de 20100vancode.com reste chez Vercel
-- [ ] Builds Mac/Win/Linux signés
+- [x] **Appli Mac 1.1.12** (Apple Silicon, non signée) — `RELIQUE.app`, dmg sur R2 (`app/`),
+      bouton Télécharger du site. Setup : bibliothèque **Essentiel** (`tools/build_library_pack_fr.py`,
+      guides FR, 66 Mo) + département choisi **sur la carte** (`maps`) + adresses ; installation
+      de bout en bout vérifiée (Essentiel + 976), guides français embarqués, accueil = guides
+- [ ] Builds Windows/Linux, signature Apple (Developer ID + notarisation)
+- [ ] Encyclopédies ZIM francophones (le site ne les annonce plus)
 
 ---
 
