@@ -5,7 +5,13 @@ import sqlite3
 import unicodedata
 from pathlib import Path
 
-from engine.paths import ro_uri
+
+
+def ro_uri(path):
+    """engine.paths.ro_uri, importé à l'appel : engine.setup (via engine.regions) importe ce module avant que
+    l'appli ait fixé LASTBOOK_DATA, et engine.paths fige son dossier de données au premier import."""
+    from engine.paths import ro_uri as uri
+    return uri(path)
 
 # Keep normalization compatible with tools/build_addresses.py.
 WORDS = {

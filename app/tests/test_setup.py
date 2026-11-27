@@ -1411,3 +1411,13 @@ if __name__ == '__main__':
         child(sys.argv[2])
     else:
         unittest.main()
+
+
+class ImportOrder(unittest.TestCase):
+    def test_setup_does_not_fix_data_folder(self):
+        """app/main.py imports engine.setup before it sets LASTBOOK_DATA: engine.paths must not be imported yet,
+        or the library opens from the program's own folder (RELIQUE 1.1.12: FileNotFoundError on catalog.json)."""
+        import subprocess, sys
+        code = 'import sys; import engine.setup.api; sys.exit(1 if "engine.paths" in sys.modules else 0)'
+        r = subprocess.run([sys.executable, '-B', '-c', code], cwd=str(Path(__file__).resolve().parents[2]))
+        self.assertEqual(r.returncode, 0)
