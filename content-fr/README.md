@@ -13,7 +13,7 @@ francophones, cités par leur page réelle.
 | `alimentation` — Nourriture sûre et chaîne du froid | 6 | 5 | 3 | 3 | 25 |
 | `catastrophe` — Cyclone : se préparer, se confiner, revenir | 6 | 6 | 4 | 3 | 31 |
 | `abri` — Se mettre à l'abri et être hébergé | 6 | 6 | 4 | 4 | 32 |
-| `energie` — Électricité, gaz, monoxyde : éviter l'accident | 6 | 6 | 4 | 4 | 31 |
+| `energie` — Électricité, gaz, monoxyde : éviter l'accident | 6 | 6 | 4 | 4 | 33 |
 | `soins` — Premiers secours et trousse d'urgence | 5 | 5 | 3 | 2 | 24 |
 | `blessures` — Plaies, brûlures, hémorragies : faire face | 5 | 5 | 3 | 3 | 24 |
 | `communications` — Alerter, être alerté, rester informé | 6 | 5 | 4 | 4 | 30 |
@@ -23,7 +23,11 @@ francophones, cités par leur page réelle.
 | `conservation` — Conserver pour durer | 5 | 5 | 3 | 3 | 25 |
 | `culture` — Cultiver et récolter | 4 | 3 | 3 | 4 | 21 |
 
-**387 références vérifiées — les 14 besoins couverts** par `validate_topics.py` (0 erreur), chaque page lue.
+**389 références vérifiées — les 14 besoins couverts** par `validate_topics.py` (0 erreur), chaque page lue.
+
+Le guide énergie comprend aussi deux vidéos hors ligne : une animation RSI en français
+et une vidéo du CDC américain en anglais avec sous-titres français non officiels. Les
+crédits et licences sont visibles dans l'application et repris dans `THIRD_PARTY_NOTICES.md`.
 
 Documents sources (`documents/`, manifeste `manifests/eau.json`) :
 
@@ -72,7 +76,7 @@ Documents sources (`documents/`, manifeste `manifests/eau.json`) :
 python3 content-fr/build.py --out /vers/lastbook-fr
 ```
 
-Assemble `<out>/library-data/` (documents + manifeste), indexe le texte avec
+Assemble `<out>/library-data/` (documents, vidéos, transcriptions et manifestes), indexe le texte avec
 `engine/library.py build`, puis valide `topics/*.json`. Pour lire une page :
 
 ```

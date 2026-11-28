@@ -477,7 +477,7 @@ async function topicPage(id, open) {
     : `<div class="sit${open === c.id ? ' open' : ''}" id="c-${esc(c.id)}">
       <button aria-expanded="${open === c.id}" aria-controls="cb-${esc(c.id)}" data-choice="${esc(c.id)}"><span class="dot"></span><span class="tx"><b>${esc(c.label)}</b>${c.hint ? `<span>${esc(c.hint)}</span>` : ''}</span><span class="chev">${ico('down')}</span></button>
       <div class="body" id="cb-${esc(c.id)}"><div class="rcards">${(c.read || []).map(rcard).join('') || '<p class="muted">Rien n’a encore été choisi pour ceci — essayez la recherche.</p>'}</div></div></div>`).join('');
-  const limLi = l => `<li>${esc(l.text)}${l.src ? ` <span class="cite">— <a href="${hrefFor(l)}">${esc(l.src.publisher || l.src.title)}${l.page ? ', p. ' + l.page : ''}</a></span>` : l.zim ? ` <span class="cite">— <a href="${hrefFor(l)}">encyclopédie</a></span>` : ''}</li>`;
+  const limLi = l => `<li>${esc(l.text)}${l.src ? ` <span class="cite"><a href="${hrefFor(l)}">${esc(l.src.publisher || l.src.title)}${l.page ? ', p. ' + l.page : ''}</a></span>` : l.zim ? ` <span class="cite"><a href="${hrefFor(l)}">encyclopédie</a></span>` : ''}</li>`;
   const LIM = 4, lims = t.limits || [];
   const limits = lims.length ? `<section class="limits" aria-labelledby="lim"><h2 id="lim">${ico('warn')}Arrêtez et demandez de l’aide quand…</h2><ul>${lims.slice(0, LIM).map(limLi).join('')}</ul>${lims.length > LIM ? `<details><summary>Afficher les ${lims.length} avertissements</summary><ul>${lims.slice(LIM).map(limLi).join('')}</ul></details>` : ''}</section>` : '';
   const disagree = (t.gaps?.disagree || []).length ? `<div class="disagree"><b>Les sources se contredisent</b><ul>${t.gaps.disagree.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
@@ -609,7 +609,7 @@ async function watch(id, t, from) {
   main.innerHTML = `<div class="rtop">${backButton(from, 'Vidéos')}</div>
   <div class="watch">
     <div>
-      <div class="player"><video id="vid" controls preload="metadata" playsinline src="${fileUrl(d.path)}${t ? '#t=' + t : ''}"></video></div>
+      <div class="player"><video id="vid" controls preload="metadata" playsinline src="${fileUrl(d.path)}${t ? '#t=' + t : ''}">${d.vtt_path ? `<track kind="subtitles" srclang="fr" label="Français" src="${fileUrl(d.vtt_path)}" default>` : ''}</video></div>
       <div class="video-speed"><label for="videoSpeed">Vitesse de lecture</label><select id="videoSpeed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>Normale</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>
       ${d.remote ? `<p class="small muted" style="margin:6px 0 0">Stockée sur le disque distant «\u00a0${esc(d.remote)}\u00a0». Elle ne se lit que lorsque cet ordinateur est accessible.</p>` : ''}
       <h1 class="vtitle">${esc(d.title)}</h1>
@@ -618,11 +618,11 @@ async function watch(id, t, from) {
       <div class="vactions dock">${saveButton({ key: 'v:' + id, title: d.title, href: selfHref, sub: 'Vidéo · ' + fmtDur(d.duration) })}<a class="btn plain" title="Poser une question sur cette vidéo" href="#/ask?about=${encodeURIComponent('video:' + id)}&${fromQ()}" id="askv">${ico('ask')}<span>Poser une question sur cette vidéo</span></a></div>
       <div class="notice small">Une vidéo montre comment une personne a fait quelque chose. Regarder n’est pas pratiquer, et cela peut ne pas correspondre aux consignes de sécurité actuelles — vérifiez dans un manuel tout ce qui est risqué.</div>
     </div>
-    <section class="txpanel" id="tx" aria-label="Transcription"><header><h2>Transcription</h2><label class="sr" for="cueQ">Rechercher dans la transcription</label><input id="cueQ" type="search" placeholder="Rechercher des mots dans la transcription"></header>
+    <section class="txpanel" id="tx" aria-label="Transcription"><header><h2 id="txheading">Transcription</h2><label class="sr" for="cueQ">Rechercher dans la transcription</label><input id="cueQ" type="search" placeholder="Rechercher des mots dans la transcription"></header>
       <div class="cues" id="cues"><p class="muted" style="padding:12px 14px">Chargement de la transcription…</p></div><div class="txnote" id="txnote"></div></section>
   </div>
   <div id="morev"></div>
-  <details class="about-src"><summary>À propos de cette vidéo</summary><div class="in"><dl><dt>Chaîne</dt><dd>${esc(d.publisher || '—')}</dd><dt>Type</dt><dd>${esc(d.trust)}</dd><dt>Durée</dt><dd>${fmtDur(d.duration) || 'inconnue'}</dd>${d.notes ? `<dt>Note</dt><dd>${esc(d.notes)}</dd>` : ''}${d.source_url ? `<dt>Original en ligne</dt><dd>${esc(hostOf(d.source_url))} <span class="muted">(en ligne\u00a0; inutile ici)</span></dd>` : ''}</dl></div></details>`;
+  <details class="about-src"><summary>À propos de cette vidéo</summary><div class="in"><dl><dt>Chaîne</dt><dd>${esc(d.publisher || '—')}</dd><dt>Type</dt><dd>${esc(d.trust)}</dd><dt>Durée</dt><dd>${fmtDur(d.duration) || 'inconnue'}</dd>${d.license ? `<dt>Licence</dt><dd>${esc(d.license)}${d.license_url ? `<br><span class="small">${esc(d.license_url)}</span>` : ''}</dd>` : ''}${d.notes ? `<dt>Note</dt><dd>${esc(d.notes)}</dd>` : ''}${d.source_url ? `<dt>Source en ligne</dt><dd>${esc(hostOf(d.source_url))}<br><span class="small">${esc(d.source_url)}</span></dd>` : ''}</dl></div></details>`;
   const vid = $('#vid');
   const speed = $('#videoSpeed');
   speed.addEventListener('change', () => { vid.playbackRate = Number(speed.value) });
@@ -656,7 +656,17 @@ async function watch(id, t, from) {
   let cues = [];
   try {
     const tx = await api('/api/transcript/' + encodeURIComponent(id)); cues = tx.cues || [];
-    $('#txnote').textContent = cues.length ? `${tx.source === 'authored' ? 'Sous-titres rédigés par l’éditeur' : /auto/.test(tx.source || '') ? 'Sous-titres automatiques' : 'Sous-titres'} — ils peuvent contenir des erreurs.` : '';
+    if (tx.source === 'summary') {
+      $('#txheading').textContent = 'Résumé de la vidéo';
+      $('#tx').setAttribute('aria-label', 'Résumé de la vidéo');
+      $('#cueQ').previousElementSibling.textContent = 'Rechercher dans le résumé';
+      $('#cueQ').placeholder = 'Rechercher des mots dans le résumé';
+    }
+    const txlabel = tx.source === 'summary' ? 'Résumé en français, pas une transcription audio' :
+      tx.source === 'translated' ? 'Sous-titres français non officiels' :
+      tx.source === 'authored' ? 'Sous-titres rédigés par l’éditeur' :
+      /auto/.test(tx.source || '') ? 'Sous-titres automatiques — ils peuvent contenir des erreurs' : 'Sous-titres — ils peuvent contenir des erreurs';
+    $('#txnote').textContent = cues.length ? [txlabel, tx.notes].filter(Boolean).join(' — ') : '';
   } catch { }
   const box = $('#cues');
   const draw = q => {

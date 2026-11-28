@@ -3,13 +3,13 @@
 
   python3 tools/build_library_pack_fr.py [--out /Volumes/EXTRADATA/RELIQUE/data/library-pack]
 
-Contenu : les documents sources français de content-fr/ (catalogue + index plein texte, par
-content-fr/build.py). Pas de carte : le département choisi dans le setup apporte la sienne
+Contenu : les sources françaises de content-fr/ (documents et médias, catalogue + index plein texte,
+par content-fr/build.py). Pas de carte : le département choisi dans le setup apporte la sienne
 (un paquet de carte est autonome et remplace celle de la bibliothèque).
 
 Écrit dans --out :
   LastbookData/                  l'arbre installé (pack.json, pack-manifest.tsv, library-data/)
-  Lastbook-Essentiel-FR.zip      l'archive publiée
+  Lastbook-Essentiel-FR-<horodatage>.zip l'archive publiée, sans écraser les versions installées
   manifest-fragment.json         l'entrée `packs` du manifeste (taille, SHA-256, octets installés)
 
 L'archive est relue par le code du setup (install.check_zip puis unpack) avant d'être déclarée bonne.
@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT)]
 PACK_ID = 'essentiel'
-ZIP_NAME = 'Lastbook-Essentiel-FR.zip'
+ZIP_NAME = 'Lastbook-Essentiel-FR-' + datetime.datetime.now().strftime('%Y%m%d-%H%M%S-%f') + '.zip'
 REVISION = 'fr-' + datetime.date.today().isoformat()
 
 
@@ -74,7 +74,7 @@ def main():
             raise SystemExit('le paquet déballé n’est pas une bibliothèque')
 
     frag = {'packs': [{'id': PACK_ID, 'title': 'Essentiel',
-                       'summary': 'Les quatorze guides en français et leurs documents sources officiels, consultables sans réseau.',
+                       'summary': 'Les quatorze guides en français, leurs documents sources et deux vidéos hors ligne, consultables sans réseau.',
                        'records': sum(kinds.values()), 'installed_bytes': installed, 'available': True, 'revision': REVISION,
                        'map': None,
                        'files': [{'name': ZIP_NAME, 'url': f'https://relique-downloads.relique.workers.dev/packs/{ZIP_NAME}',

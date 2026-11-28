@@ -76,6 +76,13 @@ There is no published iPad build. These parts go into an iPad app that a contrib
 
 ## Library content
 
-The manuals, videos, encyclopedias and map data in the library packs are not part of this repository. Each pack has a
+Most manuals, videos, encyclopedias and map data in the library packs come from their cited sources. Each pack has a
 Sources and permissions page with the publisher and terms of every item. The offline map uses OpenStreetMap data
 (ODbL, © OpenStreetMap contributors) and US government data such as USGS, NOAA and USACE, as credited on the map.
+
+The two energy videos in `content-fr/videos/` are included here:
+
+| Item | Licence | Source and credit |
+|---|---|---|
+| « Comment convertir l'énergie mécanique en électricité » | CC BY-SA 4.0; the MP4 is a format conversion and remains under the same licence | https://commons.wikimedia.org/wiki/File:Comment_convertir_l%27%C3%A9nergie_m%C3%A9canique_en_%C3%A9lectricit%C3%A9.webm. French-language video. Credit: RSI / Il giardino di Albert / Cesare Bernasconi. |
+| “Prevent Carbon Monoxide Poisoning” | Public domain, U.S. HHS/CDC | https://commons.wikimedia.org/wiki/File:Prevent_Carbon_Monoxide_Poisoning.webm. The French subtitles are an unofficial translation of the CDC transcript (August 2018), not endorsed by CDC. |

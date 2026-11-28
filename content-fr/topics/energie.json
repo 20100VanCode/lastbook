@@ -96,6 +96,11 @@
      "doc": "enedis-coupure",
      "label": "Ce qu'il ne faut pas utiliser dans le logement",
      "note": "Enedis : ne jamais utiliser d'appareils fonctionnant au charbon de bois ou au gaz dans le logement (réchaud de camping…) — ils produisent du monoxyde de carbone, un gaz toxique, inodore et incolore."
+    },
+    {
+     "doc": "video-cdc-prevenir-monoxyde",
+     "label": "Vidéo du CDC américain : prévenir l'intoxication au CO",
+     "note": "Vidéo en anglais avec traduction française non officielle. La distance d'au moins 20 pieds (environ 6 m) vient de cette recommandation américaine ; consultez les consignes françaises citées pour les règles locales."
     }
    ]
   },
@@ -233,6 +238,11 @@
    "doc": "tous-responsables",
    "label": "info.gouv : Tous responsables — face aux risques, agissons",
    "note": "Guide national du citoyen (15 pages), dont les consignes de coupure des réseaux en cas d'inondation."
+  },
+  {
+   "doc": "video-rsi-electricite-mecanique",
+   "label": "RSI : convertir l'énergie mécanique en électricité",
+   "note": "Animation explicative en français sur l'induction électromagnétique. Attribution : RSI / Il giardino di Albert / Cesare Bernasconi."
   }
  ],
  "related": [

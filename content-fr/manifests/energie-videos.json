@@ -1,0 +1,66 @@
+[
+ {
+  "id": "video-rsi-electricite-mecanique",
+  "title": "Comment convertir l'énergie mécanique en électricité",
+  "kind": "video",
+  "publisher": "Radiotelevisione svizzera (RSI)",
+  "collection": "Il giardino di Albert",
+  "category": "offgrid-power",
+  "path": "videos/rsi-electricite-mecanique.mp4",
+  "duration": 66.2,
+  "publication_date": "2021-10-31",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Comment_convertir_l%27%C3%A9nergie_m%C3%A9canique_en_%C3%A9lectricit%C3%A9.webm",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "notes": "Audio en français. Fichier téléchargé depuis Wikimedia Commons puis réencodé en MP4 H.264/AAC pour compatibilité. Crédit : RSI / Il giardino di Albert / Cesare Bernasconi."
+ },
+ {
+  "id": "metadata-video-rsi-electricite-mecanique",
+  "title": "Comment convertir l'énergie mécanique en électricité",
+  "kind": "metadata",
+  "publisher": "Radiotelevisione svizzera (RSI)",
+  "collection": "Il giardino di Albert",
+  "category": "offgrid-power",
+  "path": "metadata/videos/rsi-electricite-mecanique.json",
+  "video_path": "videos/rsi-electricite-mecanique.mp4",
+  "thumbnail_path": "metadata/videos/rsi-electricite-mecanique.jpg"
+ },
+ {
+  "id": "video-cdc-prevenir-monoxyde",
+  "title": "Prévenir l'intoxication au monoxyde de carbone",
+  "kind": "video",
+  "publisher": "CDC — U.S. Department of Health and Human Services",
+  "collection": "Prévention du monoxyde — CDC",
+  "category": "generator",
+  "path": "videos/cdc-prevenir-monoxyde.mp4",
+  "duration": 54.66,
+  "publication_date": "2018-08-21",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Prevent_Carbon_Monoxide_Poisoning.webm",
+  "license": "Domaine public (U.S. HHS/CDC)",
+  "notes": "Vidéo et recommandations du CDC américain, en anglais. La distance d'au moins 20 pieds (environ 6 m) reflète la consigne de cette source américaine, pas une consigne française."
+ },
+ {
+  "id": "transcript-video-cdc-prevenir-monoxyde-fr",
+  "title": "Sous-titres français — Prévenir l'intoxication au monoxyde de carbone",
+  "kind": "transcript",
+  "publisher": "Lastbook",
+  "collection": "Prévention du monoxyde — CDC",
+  "category": "generator",
+  "path": "transcripts/cdc-prevenir-monoxyde-fr.txt",
+  "video_path": "videos/cdc-prevenir-monoxyde.mp4",
+  "vtt_path": "transcripts/cdc-prevenir-monoxyde-fr.vtt",
+  "caption_type": "translated",
+  "notes": "Traduction du transcript officiel du CDC (août 2018), non validée par le CDC. Audio original en anglais ; recommandations américaines."
+ },
+ {
+  "id": "metadata-video-cdc-prevenir-monoxyde",
+  "title": "Prévenir l'intoxication au monoxyde de carbone",
+  "kind": "metadata",
+  "publisher": "CDC — U.S. Department of Health and Human Services",
+  "collection": "Prévention du monoxyde — CDC",
+  "category": "generator",
+  "path": "metadata/videos/cdc-prevenir-monoxyde.json",
+  "video_path": "videos/cdc-prevenir-monoxyde.mp4",
+  "thumbnail_path": "metadata/videos/cdc-prevenir-monoxyde.jpg"
+ }
+]

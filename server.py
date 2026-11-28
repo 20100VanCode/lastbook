@@ -105,6 +105,8 @@ def catalog():
 
 
 TRUST = [  # (pattern on publisher+collection, label shown to people, ranking weight)
+    (r'Radiotelevisione svizzera|RSI\b', 'Diffuseur public', 1.15),
+    (r'\bCDC\b|Centers for Disease', 'Source gouvernementale américaine', 1.4),
     (r'World Health|WHO\b|ICRC|IFRC|Red Cross|Médecins|MSF|UNICEF|Sphere|St John Ambulance|CAWST', 'International health & humanitarian guidance', 1.5),
     (r'Hesperian|Where There Is No|Where Women|Book for Midwives|Community Guide to Environmental|Health Actions|Workers\' Guide', 'Hesperian community health guide', 1.45),
     (r'FEMA|Ready\.gov|CDC|Centers for Disease|EPA|Environmental Protection|NOAA|National Weather|USDA|Food Safety|National Park|USGS|Department|Agency|U\.S\.|US Army|Army|Navy|Census|NIOSH|OSHA|NASA|FAA|Cal OES|California|County of|City of', 'Government guidance', 1.4),
@@ -152,7 +154,7 @@ def public(r, full=False):
            'trust': t, 'bytes': r.get('bytes')}
     if r['kind'] == 'video':
         tx = catalog()['video_tx'].get(r['path'])
-        out['transcript'] = bool(tx or r.get('captions'))
+        out['transcript'] = bool(r.get('captions') or (tx and tx.get('caption_type') != 'summary'))
         th = catalog()['thumbs'].get(r['path'])
         out['thumb'] = th if th and (LIB / th).is_file() else None
     if (r.get('searchability') or '').startswith('image-only'):
@@ -174,6 +176,8 @@ def public(r, full=False):
             if tx:
                 out['transcriptId'] = tx['id']
                 out['caption_type'] = tx.get('caption_type')
+                if tx.get('vtt_path'):
+                    out['vtt_path'] = tx['vtt_path']
     return out
 
 
@@ -480,7 +484,7 @@ VROWS = [  # (id, title, exact catalog categories) — practical first, hobby ch
     ('health', 'First aid & health', 'first-aid medical care-continuity'),
     ('water', 'Water & sanitation', 'water-safety-planning water-treatment rainwater water-sanitation water-sampling sanitary-inspection pumps'),
     ('food', 'Growing & preserving food', 'food-preservation agriculture food-growing seed-saving grain-mill-assembly grain-mill-maintenance grain-mill-operation'),
-    ('power', 'Power, generators & solar', 'generator generators offgrid-power'),
+    ('power', 'Énergie, groupes électrogènes et solaire', 'generator generators offgrid-power'),
     ('outdoors', 'Shelter, fire & outdoor skills', 'field-survival fire-and-shelter knots weather communications-navigation'),
     ('repair', 'Tools, engines & repair', 'small-engine-repair lawn-mower garden-power-equipment snow-blower woodworking welding welding-equipment sharpening workshop milling-layout-and-fit bearing-maintenance seals-installation road-vehicles marine heavy-ag-machinery machining-tool-geometry measurement'),
     ('making', 'Making things by hand', 'craft-manufacturing-including-ceramics-and-textiles glass-manufacturing-processes refractory-installation refractory-process-control typesetting-printing-binding bark-to-amate-paper'),
@@ -509,7 +513,9 @@ def vcard(r):
 
 def vsort(r):
     t = trust(r)[1]
-    return (-t, not catalog()['video_tx'].get(r['path']) and not r.get('captions'), not catalog()['thumbs'].get(r['path']), r['title'])
+    tx = catalog()['video_tx'].get(r['path'])
+    return (-t, not (r.get('captions') or (tx and tx.get('caption_type') != 'summary')),
+            not catalog()['thumbs'].get(r['path']), r['title'])
 
 
 def guide_videos():
@@ -530,7 +536,7 @@ def videos_home():
     for r in catalog()['by_id'].values():
         if r['kind'] == 'video':
             rows.setdefault(vrow_of(r), []).append(r)
-    res = [{'id': 'guides', 'title': 'Picked for the guides', 'note': 'Chosen to go with the survival guides', 'count': len(guide_videos()), 'items': guide_videos()[:16]}]
+    res = [{'id': 'guides', 'title': 'Pour les guides', 'note': 'Vidéos associées aux guides de préparation', 'count': len(guide_videos()), 'items': guide_videos()[:16]}]
     for vid, title, _ in VROWS:
         rs = sorted(rows.get(vid, []), key=vsort)
         if VROW_NOTE.get(vid, '').startswith('Hobbyist'):
@@ -563,7 +569,7 @@ def videos_list(row, q='', length='', sort='', offset=0, limit=48):
         rs.sort(key=lambda r: r['title'].lower())
     elif row != 'guides':
         rs.sort(key=vsort)
-    title = dict((v[0], v[1]) for v in VROWS).get(row, 'Picked for the guides' if row == 'guides' else 'All videos')
+    title = dict((v[0], v[1]) for v in VROWS).get(row, 'Vidéos pour les guides' if row == 'guides' else 'All videos')
     return {'title': title, 'note': VROW_NOTE.get(row), 'total': len(rs), 'items': [vcard(r) for r in rs[offset:offset + limit]],
             'more': len(rs) > offset + limit}
 
