@@ -263,6 +263,16 @@
    "doc": "georisques-cyclone",
    "label": "Géorisques : consignes à la population — risque cyclonique",
    "note": "Plaquette officielle (1 page) des phases d'alerte et des consignes associées, avec le kit d'urgence."
+  },
+  {
+   "doc": "video-cdc-centre-operation-urgence",
+   "label": "CDC : les centres d'opérations d'urgence",
+   "note": "Vidéo en français sur le modèle américain d'Emergency Operations Center (EOC) et la coordination de crise. Ce modèle ne décrit pas l'organisation française ORSEC."
+  },
+  {
+   "doc": "video-sis-geneve-presentation",
+   "label": "Service d'incendie et de secours de Genève : présentation",
+   "note": "Clip en français présentant le service et ses interventions. Il décrit le contexte suisse genevois, distinct de l'organisation française ORSEC."
   }
  ],
  "related": [

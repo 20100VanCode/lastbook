@@ -1,0 +1,53 @@
+[
+ {
+  "id": "video-cdc-lavage-mains",
+  "title": "Lavage des mains : gestes simples",
+  "kind": "video",
+  "publisher": "CDC — U.S. Department of Health and Human Services",
+  "collection": "Clean Hands",
+  "category": "hygiene",
+  "path": "videos/cdc-lavage-mains.mp4",
+  "duration": 23.003,
+  "publication_date": "2009-05-02",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Clean_hands_short.webm",
+  "license": "Domaine public (U.S. HHS/CDC)",
+  "notes": "Démonstration visuelle du lavage des mains issue d'une vidéo du CDC américain, en anglais. Réencodée en MP4 H.264/AAC pour compatibilité."
+ },
+ {
+  "id": "metadata-video-cdc-lavage-mains",
+  "title": "Lavage des mains : gestes simples",
+  "kind": "metadata",
+  "publisher": "CDC — U.S. Department of Health and Human Services",
+  "collection": "Clean Hands",
+  "category": "hygiene",
+  "path": "metadata/videos/cdc-lavage-mains.json",
+  "video_path": "videos/cdc-lavage-mains.mp4",
+  "thumbnail_path": "metadata/videos/cdc-lavage-mains.jpg"
+ },
+ {
+  "id": "video-sis-geneve-presentation",
+  "title": "Le Service d'incendie et de secours de la Ville de Genève",
+  "kind": "video",
+  "publisher": "Service d'incendie et de secours — Ville de Genève",
+  "collection": "Présentation du SIS",
+  "category": "emergency-coordination",
+  "path": "videos/sis-geneve-presentation.mp4",
+  "duration": 63.741,
+  "publication_date": "2015-05-13",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Service_d%27incendie_et_de_secours_-_Ville_de_Gen%C3%A8ve.webm",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "notes": "Clip en français présentant le service et ses interventions. Contexte institutionnel suisse, distinct de l'organisation française ORSEC. Réencodé en MP4 H.264/AAC pour compatibilité."
+ },
+ {
+  "id": "metadata-video-sis-geneve-presentation",
+  "title": "Le Service d'incendie et de secours de la Ville de Genève",
+  "kind": "metadata",
+  "publisher": "Service d'incendie et de secours — Ville de Genève",
+  "collection": "Présentation du SIS",
+  "category": "emergency-coordination",
+  "path": "metadata/videos/sis-geneve-presentation.json",
+  "video_path": "videos/sis-geneve-presentation.mp4",
+  "thumbnail_path": "metadata/videos/sis-geneve-presentation.jpg"
+ }
+]

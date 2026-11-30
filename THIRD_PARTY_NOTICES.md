@@ -80,9 +80,13 @@ Most manuals, videos, encyclopedias and map data in the library packs come from 
 Sources and permissions page with the publisher and terms of every item. The offline map uses OpenStreetMap data
 (ODbL, © OpenStreetMap contributors) and US government data such as USGS, NOAA and USACE, as credited on the map.
 
-The two energy videos in `content-fr/videos/` are included here:
+The six French library videos in `content-fr/videos/` are included here:
 
 | Item | Licence | Source and credit |
 |---|---|---|
 | « Comment convertir l'énergie mécanique en électricité » | CC BY-SA 4.0; the MP4 is a format conversion and remains under the same licence | https://commons.wikimedia.org/wiki/File:Comment_convertir_l%27%C3%A9nergie_m%C3%A9canique_en_%C3%A9lectricit%C3%A9.webm. French-language video. Credit: RSI / Il giardino di Albert / Cesare Bernasconi. |
 | “Prevent Carbon Monoxide Poisoning” | Public domain, U.S. HHS/CDC | https://commons.wikimedia.org/wiki/File:Prevent_Carbon_Monoxide_Poisoning.webm. The French subtitles are an unofficial translation of the CDC transcript (August 2018), not endorsed by CDC. |
+| « Trois modes de submersion marine » | CC BY 3.0; the MP4 is a format conversion | https://commons.wikimedia.org/wiki/File:Trois_modes_de_submersion_marine.webm. French-language animation. Credit: Océanopolis / Elisée Gbegnon. |
+| « Centre d'opération d'urgence : principes et fonctionnement » | Public domain, U.S. HHS/CDC | https://commons.wikimedia.org/wiki/File:Centre_d%E2%80%99Op%C3%A9ration_d%E2%80%99Urgence_(Emergency_Operations_Center_EOC_101-_French_version).webm. French-language CDC video; it describes the U.S. EOC model, not France's ORSEC organization. The MP4 is a format conversion. |
+| “Clean hands short” | Public domain, U.S. HHS/CDC | https://commons.wikimedia.org/wiki/File:Clean_hands_short.webm. Visual handwashing demonstration. The MP4 is a format conversion. |
+| « Le Service d'incendie et de secours de la Ville de Genève » | CC BY 3.0; the MP4 is a format conversion | https://commons.wikimedia.org/wiki/File:Service_d%27incendie_et_de_secours_-_Ville_de_Gen%C3%A8ve.webm. French-language presentation. Credit: Service d'Incendie et de Secours — Ville de Genève. The video presents a Swiss service, not France's ORSEC organization. |

@@ -74,7 +74,7 @@ def main():
             raise SystemExit('le paquet déballé n’est pas une bibliothèque')
 
     frag = {'packs': [{'id': PACK_ID, 'title': 'Essentiel',
-                       'summary': 'Les quatorze guides en français, leurs documents sources et deux vidéos hors ligne, consultables sans réseau.',
+                       'summary': 'Les quatorze guides en français, leurs documents sources et six vidéos hors ligne, consultables sans réseau.',
                        'records': sum(kinds.values()), 'installed_bytes': installed, 'available': True, 'revision': REVISION,
                        'map': None,
                        'files': [{'name': ZIP_NAME, 'url': f'https://relique-downloads.relique.workers.dev/packs/{ZIP_NAME}',

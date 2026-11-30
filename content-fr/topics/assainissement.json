@@ -205,6 +205,11 @@
    "doc": "ficr-hwts",
    "label": "Manuel Croix-Rouge : traitement et stockage sûr de l'eau à domicile",
    "note": "Manuel de terrain (44 pages) qui rappelle l'usage des latrines, le lavage des mains et les bonnes pratiques de stockage."
+  },
+  {
+   "doc": "video-cdc-lavage-mains",
+   "label": "CDC : démonstration du lavage des mains",
+   "note": "Courte démonstration visuelle en anglais du CDC américain. Pour les consignes sanitaires à jour, suivre les recommandations des autorités françaises."
   }
  ],
  "related": [

@@ -1,0 +1,53 @@
+[
+ {
+  "id": "video-submersion-marine",
+  "title": "Trois modes de submersion marine",
+  "kind": "video",
+  "publisher": "Océanopolis",
+  "collection": "Submersion marine",
+  "category": "weather",
+  "path": "videos/submersion-marine.mp4",
+  "duration": 36.997,
+  "publication_date": "2024-04-08",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Trois_modes_de_submersion_marine.webm",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "notes": "Animation en français montrant trois modes de submersion marine. Crédit : Océanopolis / Elisée Gbegnon. Réencodée en MP4 H.264/AAC pour compatibilité."
+ },
+ {
+  "id": "metadata-video-submersion-marine",
+  "title": "Trois modes de submersion marine",
+  "kind": "metadata",
+  "publisher": "Océanopolis",
+  "collection": "Submersion marine",
+  "category": "weather",
+  "path": "metadata/videos/submersion-marine.json",
+  "video_path": "videos/submersion-marine.mp4",
+  "thumbnail_path": "metadata/videos/submersion-marine.jpg"
+ },
+ {
+  "id": "video-cdc-centre-operation-urgence",
+  "title": "Centre d'opération d'urgence : principes et fonctionnement",
+  "kind": "video",
+  "publisher": "CDC — U.S. Department of Health and Human Services",
+  "collection": "Emergency Operations Center (EOC) 101",
+  "category": "emergency-coordination",
+  "path": "videos/cdc-centre-operation-urgence.mp4",
+  "duration": 383.79,
+  "publication_date": "2017-01-13",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Centre_d%E2%80%99Op%C3%A9ration_d%E2%80%99Urgence_(Emergency_Operations_Center_EOC_101-_French_version).webm",
+  "license": "Domaine public (U.S. HHS/CDC)",
+  "notes": "Audio en français. Présente le modèle américain de centre d'opérations d'urgence (EOC), pas l'organisation française ORSEC. Réencodée en MP4 H.264/AAC pour compatibilité."
+ },
+ {
+  "id": "metadata-video-cdc-centre-operation-urgence",
+  "title": "Centre d'opération d'urgence : principes et fonctionnement",
+  "kind": "metadata",
+  "publisher": "CDC — U.S. Department of Health and Human Services",
+  "collection": "Emergency Operations Center (EOC) 101",
+  "category": "emergency-coordination",
+  "path": "metadata/videos/cdc-centre-operation-urgence.json",
+  "video_path": "videos/cdc-centre-operation-urgence.mp4",
+  "thumbnail_path": "metadata/videos/cdc-centre-operation-urgence.jpg"
+ }
+]

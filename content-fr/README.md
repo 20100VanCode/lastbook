@@ -9,11 +9,11 @@ francophones, cités par leur page réelle.
 | sujet | situations | limites | préparation | approfondissement | références |
 |---|---|---|---|---|---|
 | `eau` — De l'eau potable sûre | 8 | 7 | 4 | 4 | 37 |
-| `assainissement` — Évacuer les excréments sans risque | 5 | 5 | 3 | 3 | 24 |
+| `assainissement` — Évacuer les excréments sans risque | 5 | 5 | 3 | 4 | 25 |
 | `alimentation` — Nourriture sûre et chaîne du froid | 6 | 5 | 3 | 3 | 25 |
-| `catastrophe` — Cyclone : se préparer, se confiner, revenir | 6 | 6 | 4 | 3 | 31 |
-| `abri` — Se mettre à l'abri et être hébergé | 6 | 6 | 4 | 4 | 32 |
-| `energie` — Électricité, gaz, monoxyde : éviter l'accident | 6 | 6 | 4 | 4 | 33 |
+| `catastrophe` — Cyclone : se préparer, se confiner, revenir | 6 | 6 | 4 | 5 | 33 |
+| `abri` — Se mettre à l'abri et être hébergé | 6 | 6 | 4 | 5 | 33 |
+| `energie` — Électricité, gaz, monoxyde : éviter l'accident | 6 | 6 | 4 | 5 | 33 |
 | `soins` — Premiers secours et trousse d'urgence | 5 | 5 | 3 | 2 | 24 |
 | `blessures` — Plaies, brûlures, hémorragies : faire face | 5 | 5 | 3 | 3 | 24 |
 | `communications` — Alerter, être alerté, rester informé | 6 | 5 | 4 | 4 | 30 |
@@ -23,11 +23,13 @@ francophones, cités par leur page réelle.
 | `conservation` — Conserver pour durer | 5 | 5 | 3 | 3 | 25 |
 | `culture` — Cultiver et récolter | 4 | 3 | 3 | 4 | 21 |
 
-**389 références vérifiées — les 14 besoins couverts** par `validate_topics.py` (0 erreur), chaque page lue.
+**393 références vérifiées — les 14 besoins couverts** par `validate_topics.py` (0 erreur), chaque page lue.
 
-Le guide énergie comprend aussi deux vidéos hors ligne : une animation RSI en français
-et une vidéo du CDC américain en anglais avec sous-titres français non officiels. Les
-crédits et licences sont visibles dans l'application et repris dans `THIRD_PARTY_NOTICES.md`.
+Les guides énergie, catastrophe, abri et assainissement comprennent six vidéos hors ligne :
+une vidéo RSI en italien accompagnée d'un résumé français, une animation en français sur la
+submersion, deux vidéos du CDC américain en anglais, une vidéo du CDC en français sur le modèle
+américain des centres d'urgence et une présentation en français du service de secours genevois.
+Les crédits et licences sont visibles dans l'application et repris dans `THIRD_PARTY_NOTICES.md`.
 
 Documents sources (`documents/`, manifeste `manifests/eau.json`) :
 
