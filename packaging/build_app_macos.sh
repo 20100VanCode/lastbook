@@ -9,9 +9,10 @@
 set -euo pipefail
 HERE="$(dirname "$(/bin/realpath "$0")")"
 ROOT="$(dirname "$HERE")"
-BUILD="$ROOT/derived/app-build"
+BUILD="${LASTBOOK_BUILD_DIR:-$ROOT/derived/app-build}"
 PYVER=3.11.18   # 3.11.18 or later: earlier 3.11 releases lack the block on the compromised eMudhra CA keys (security audit, 12 Nov 2026)
-VENV="$BUILD/mac-venv-$PYVER"
+VENV="${LASTBOOK_MAC_VENV:-$BUILD/mac-venv-$PYVER}"
+SCAN_TERMS="${LASTBOOK_SCAN_TERMS:-$ROOT/derived/app-build/scan-terms.txt}"
 OUT="$BUILD/mac/$(date +%Y%m%d-%H%M%S)"
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONPYCACHEPREFIX="$BUILD/mac/pycache"
@@ -34,7 +35,7 @@ RELIQUE_PACKS="${RELIQUE_PACKS:-$ROOT/../data/release/manifest-v1.json}"
 export LASTBOOK_SHIP="$OUT/ship"
 "$VENV/bin/python" -m PyInstaller --noconfirm --distpath "$OUT/dist" --workpath "$OUT/work" "$HERE/lastbook_macos.spec" 2>&1 | tee "$OUT/build.log"
 BUNDLE="$OUT/dist/RELIQUE.app"
-"$VENV/bin/python" "$HERE/scan_package_macos.py" "$BUNDLE" --terms-file "$BUILD/scan-terms.txt" | tee "$OUT/scan.txt"
+"$VENV/bin/python" "$HERE/scan_package_macos.py" "$BUNDLE" --terms-file "$SCAN_TERMS" | tee "$OUT/scan.txt"
 codesign --verify --deep --strict "$BUNDLE"
 ln -sfn "$BUNDLE" "$BUILD/mac/RELIQUE.app"
 du -sh "$BUNDLE"
